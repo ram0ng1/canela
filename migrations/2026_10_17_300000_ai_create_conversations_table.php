@@ -20,6 +20,9 @@ use Illuminate\Database\Schema\Blueprint;
  *   conversa, que continua com a padrão.
  * - O índice (user_id, updated_at) é o da barra lateral, que lista as
  *   conversas de uma pessoa da mais recente para a mais antiga.
+ * - CACHE: `message_count` resume canela_ai_messages. Fora do
+ *   `canela:reconcile-counters` até a regra do que conta (BotReply) ser
+ *   documentada.
  */
 return Migration::createTable(
     'canela_ai_conversations',

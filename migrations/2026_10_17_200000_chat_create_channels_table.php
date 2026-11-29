@@ -28,6 +28,10 @@ use Illuminate\Database\Schema\Blueprint;
  * - `last_message_id` e as contagens são desnormalizados: a lista de canais e
  *   o contador do cabeçalho são lidos a cada página, e contar mensagens ali
  *   pesaria em todo canal grande.
+ * - CACHE: `messages_count` (mensagens não apagadas do canal) e `user_count`
+ *   (quem segue o canal; nos diretos, todos os participantes) são derivados de
+ *   canela_chat_messages e canela_chat_memberships. O dado verdadeiro são
+ *   essas linhas; `php flarum canela:reconcile-counters` refaz o contador.
  */
 return Migration::createTable(
     'canela_chat_channels',

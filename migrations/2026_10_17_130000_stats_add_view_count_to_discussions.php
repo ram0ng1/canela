@@ -19,6 +19,10 @@ use Illuminate\Database\Schema\Builder;
  * cada listagem) porque a lista mostra e ordena por ele: uma coluna com índice
  * é o único jeito de ordenar milhares de tópicos sem um GROUP BY por página.
  *
+ * Contador de acessos, não cache: canela_topic_views guarda só pares distintos
+ * (tópico, pessoa) e é podada, então o total não é recalculável e fica fora do
+ * `canela:reconcile-counters`. É o próprio dado.
+ *
  * Escrita à mão, sem os auxiliares de Flarum\Database\Migration, porque
  * cria também um índice, que o Migration::addColumns não cria.
  */

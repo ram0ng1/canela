@@ -18,6 +18,10 @@ use Illuminate\Database\Schema\Blueprint;
  *
  * O código é o que vai no link (único, imprevisível). Apagar quem convidou
  * apaga os convites dele: um link órfão não tem a quem avisar.
+ *
+ * CACHE: `redemption_count` = linhas de canela_invite_redemptions do convite
+ * (o incremento atômico impede passar de `max_redemptions`). Refeito por
+ * `php flarum canela:reconcile-counters`.
  */
 return Migration::createTable(
     'canela_invites',
