@@ -27,18 +27,15 @@ return Migration::createTable(
     static function (Blueprint $table): void {
         $table->increments('id');
         $table->unsignedInteger('post_id');
-        $table->unsignedInteger('discussion_id');
         $table->unsignedInteger('user_id')->nullable();
         $table->char('url_hash', 40);
         $table->string('url', 2000);
         $table->dateTime('created_at');
 
-        $table->index(['discussion_id', 'url_hash']);
         $table->index(['post_id', 'url_hash']);
         $table->index('created_at');
 
         $table->foreign('post_id')->references('id')->on('posts')->cascadeOnDelete();
-        $table->foreign('discussion_id')->references('id')->on('discussions')->cascadeOnDelete();
         $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
     }
 );

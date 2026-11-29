@@ -22,7 +22,8 @@ use Illuminate\Database\Schema\Blueprint;
  *   ouvinte do evento da tag, não pelo banco.
  * - `direct_key`: os ids dos participantes em ordem ("1,5,9"). O índice único
  *   impede duas conversas diretas com as mesmas pessoas — abrir de novo uma MD
- *   com alguém reaproveita a que já existe.
+ *   com alguém reaproveita a que já existe. Grupo com nome fica sem chave;
+ *   "é grupo" não é coluna: sai de `type` e `direct_key` (Channel::$is_group).
  * - `status`: 0 aberto, 1 somente leitura, 2 fechado, 3 arquivado.
  * - `last_message_id` e as contagens são desnormalizados: a lista de canais e
  *   o contador do cabeçalho são lidos a cada página, e contar mensagens ali
@@ -42,7 +43,6 @@ return Migration::createTable(
         $table->boolean('threading_enabled')->default(false);
         $table->boolean('allow_channel_wide_mentions')->default(true);
         $table->boolean('auto_join')->default(false);
-        $table->boolean('is_group')->default(false);
         $table->string('direct_key', 191)->nullable();
         $table->unsignedInteger('last_message_id')->nullable();
         $table->unsignedInteger('messages_count')->default(0);
