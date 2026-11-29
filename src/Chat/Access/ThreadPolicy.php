@@ -44,7 +44,7 @@ final class ThreadPolicy extends AbstractPolicy
         $channel = $this->channel($thread);
 
         return $channel !== null
-            && ($thread->original_message_user_id === $actor->id || $actor->can('moderate', $channel));
+            && ($thread->originalMessage?->user_id === $actor->id || $actor->can('moderate', $channel));
     }
 
     private function channel(Thread $thread): ?Channel

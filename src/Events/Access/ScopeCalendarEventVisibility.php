@@ -40,6 +40,7 @@ final class ScopeCalendarEventVisibility
             $visible->whereIn('discussions.id', static fn (QueryBuilder $tagged) => $tagged->select('discussion_id')->from('discussion_tag')->where('tag_id', $tagId));
         }
 
-        $query->whereIn('canela_events.discussion_id', $visible);
+        // A discussão do evento sai do post dele.
+        $query->whereIn('canela_events.post_id', static fn (QueryBuilder $posts) => $posts->select('posts.id')->from('posts')->whereIn('posts.discussion_id', $visible));
     }
 }

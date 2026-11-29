@@ -26,7 +26,6 @@ return Migration::createTable(
         $table->increments('id');
         $table->unsignedInteger('channel_id');
         $table->unsignedInteger('original_message_id');
-        $table->unsignedInteger('original_message_user_id')->nullable();
         $table->string('title', 100)->nullable();
         $table->unsignedInteger('last_message_id')->nullable();
         $table->unsignedInteger('replies_count')->default(0);

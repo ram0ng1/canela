@@ -25,7 +25,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $id
  * @property int $channel_id
  * @property int $original_message_id
- * @property int|null $original_message_user_id
  * @property string|null $title
  * @property int|null $last_message_id
  * @property int $replies_count
@@ -65,7 +64,6 @@ class Thread extends AbstractModel
         'id' => 'integer',
         'channel_id' => 'integer',
         'original_message_id' => 'integer',
-        'original_message_user_id' => 'integer',
         'last_message_id' => 'integer',
         'replies_count' => 'integer',
         'status' => 'integer',

@@ -74,7 +74,7 @@ abstract class AbstractEventsTestCase extends TestCase
     /** O id do evento da discussão, ou null. */
     protected function eventId(int $discussionId): ?int
     {
-        $id = $this->database()->table('canela_events')->where('discussion_id', $discussionId)->value('id');
+        $id = $this->database()->table('canela_events')->whereIn('post_id', $this->database()->table('posts')->where('discussion_id', $discussionId)->select('id'))->value('id');
 
         return $id === null ? null : (int) $id;
     }
