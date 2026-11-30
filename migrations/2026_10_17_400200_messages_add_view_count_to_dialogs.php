@@ -15,7 +15,8 @@ use Ramon\Canela\Messages\MessagesSchema;
 
 /*
  * As visualizações da mensagem (a coluna "Visualizações" da lista de
- * mensagens). Na própria
+ * mensagens). Contador de acessos, não recalculável (não há tabela de
+ * visualizações das conversas): é o próprio dado, não um cache. Na própria
  * conversa, como o `canela_view_count` dos tópicos: a lista mostra o número
  * sem somar nada a cada página.
  *

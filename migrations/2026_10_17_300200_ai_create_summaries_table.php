@@ -19,6 +19,10 @@ use Illuminate\Database\Schema\Blueprint;
  * Um registro por tópico. O número do último post resumido diz se o resumo
  * está desatualizado ("O resumo está desatualizado") sem
  * guardar a lista de posts. Some junto com o tópico.
+ *
+ * `summary_post_count` NÃO é cache: é um retrato do número de posts quando o
+ * resumo foi gerado. Recalcular a partir dos posts apagaria a informação de
+ * que o resumo está desatualizado. Fora do `canela:reconcile-counters`.
  */
 return Migration::createTable(
     'canela_ai_summaries',

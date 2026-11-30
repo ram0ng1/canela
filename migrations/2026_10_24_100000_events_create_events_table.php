@@ -18,7 +18,9 @@ use Illuminate\Database\Schema\Blueprint;
  * - As datas ficam em UTC; `timezone` é o fuso de quem criou, para mostrar a
  *   hora original e calcular a recorrência no horário local (horário de verão).
  * - Os contadores de presença ficam aqui para a lista e o cartão não contarem
- *   os convidados a cada pedido.
+ *   os convidados a cada pedido. CACHE: `going_count`, `interested_count` e
+ *   `not_going_count` são a contagem de canela_event_invitees por `status`;
+ *   `php flarum canela:reconcile-counters` os refaz.
  * - `reminded_start` é a ocorrência que já teve lembrete: com recorrência, a
  *   próxima ocorrência tem outro início e ganha o próprio lembrete.
  * - As chaves estrangeiras apagam o evento junto com o post e a discussão.

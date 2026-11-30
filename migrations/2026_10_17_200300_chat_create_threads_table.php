@@ -19,6 +19,9 @@ use Illuminate\Database\Schema\Blueprint;
  * A mensagem original é única por fio, e o fio some com ela. `replies_count` e
  * `last_message_id` alimentam o indicador "3 respostas" debaixo da original
  * sem contar as respostas a cada leitura do canal.
+ *
+ * CACHE: `replies_count` = mensagens não apagadas do fio, fora a original
+ * (canela_chat_messages.thread_id). Refeito por `canela:reconcile-counters`.
  */
 return Migration::createTable(
     'canela_chat_threads',
