@@ -61,7 +61,7 @@ class QueryCountTest extends AbstractChatTestCase
 
         // MDs 10 a 12, do 2 com duas pessoas cada.
         foreach (range(10, 12) as $id) {
-            $channels[] = ['id' => $id, 'type' => 'direct', 'is_group' => true, 'slug' => 'dm', 'status' => 0, 'threading_enabled' => true, 'user_count' => 3, 'direct_key' => "k$id", 'created_at' => self::AT, 'updated_at' => self::AT];
+            $channels[] = ['id' => $id, 'type' => 'direct', 'slug' => 'dm', 'status' => 0, 'threading_enabled' => true, 'user_count' => 3, 'direct_key' => "g$id:1,2,3", 'created_at' => self::AT, 'updated_at' => self::AT];
             $memberships[] = ['channel_id' => $id, 'user_id' => 2, 'following' => true, 'notification_level' => 2];
             $memberships[] = ['channel_id' => $id, 'user_id' => $id - 5, 'following' => true, 'notification_level' => 2];
             $memberships[] = ['channel_id' => $id, 'user_id' => $id - 4, 'following' => true, 'notification_level' => 2];
@@ -89,7 +89,7 @@ class QueryCountTest extends AbstractChatTestCase
                 $messages[] = ['id' => $replyId, 'channel_id' => 1, 'user_id' => 5 + $i + $t, 'thread_id' => $t, 'message' => "Resposta $replyId", 'cooked' => "<p>Resposta $replyId</p>", 'created_at' => self::AT, 'updated_at' => self::AT];
             }
 
-            $threads[] = ['id' => $t, 'channel_id' => 1, 'original_message_id' => $t, 'original_message_user_id' => $t + 4, 'last_message_id' => $replies[1], 'replies_count' => 2, 'created_at' => self::AT, 'updated_at' => self::AT];
+            $threads[] = ['id' => $t, 'channel_id' => 1, 'original_message_id' => $t,'last_message_id' => $replies[1], 'replies_count' => 2, 'created_at' => self::AT, 'updated_at' => self::AT];
             $threadMemberships[] = ['thread_id' => $t, 'user_id' => 2, 'notification_level' => 2, 'last_read_message_id' => $t];
         }
 

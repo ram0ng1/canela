@@ -86,7 +86,6 @@ class LinkClicksTest extends TestCase
         $row = $this->database()->table('canela_link_clicks')->first();
         $this->assertNotNull($row);
         $this->assertSame(1, (int) $row->post_id);
-        $this->assertSame(1, (int) $row->discussion_id);
         $this->assertSame(2, (int) $row->user_id);
         $this->assertSame(sha1(self::LINK), $row->url_hash);
     }

@@ -26,7 +26,7 @@ class CreateEventTest extends AbstractEventsTestCase
         $json = $this->createDiscussion($this->eventCode('max="20"'));
         $discussionId = (int) $json['data']['id'];
 
-        $event = $this->database()->table('canela_events')->where('discussion_id', $discussionId)->first();
+        $event = $this->database()->table('canela_events')->whereIn('post_id', $this->database()->table('posts')->where('discussion_id', $discussionId)->select('id'))->first();
 
         $this->assertNotNull($event);
         $this->assertEquals('Encontro', $event->name);
@@ -117,7 +117,7 @@ class CreateEventTest extends AbstractEventsTestCase
         $response = $edit('[event name="Encontro adiado" start="2030-06-01 10:00"]Nova data.[/event]');
         $this->assertEquals(200, $response->getStatusCode(), (string) $response->getBody());
 
-        $event = $this->database()->table('canela_events')->where('discussion_id', $discussionId)->first();
+        $event = $this->database()->table('canela_events')->whereIn('post_id', $this->database()->table('posts')->where('discussion_id', $discussionId)->select('id'))->first();
         $this->assertEquals('Encontro adiado', $event->name);
         $this->assertEquals('2030-06-01 10:00:00', $event->starts_at);
         $this->assertNull($event->ends_at);
