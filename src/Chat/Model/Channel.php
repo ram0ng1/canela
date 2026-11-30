@@ -34,7 +34,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $threading_enabled
  * @property bool $allow_channel_wide_mentions
  * @property bool $auto_join
- * @property bool $is_group
+ * @property-read bool $is_group
  * @property string|null $direct_key
  * @property int|null $last_message_id
  * @property int $messages_count
@@ -85,7 +85,6 @@ class Channel extends AbstractModel
         'threading_enabled' => 'boolean',
         'allow_channel_wide_mentions' => 'boolean',
         'auto_join' => 'boolean',
-        'is_group' => 'boolean',
         'last_message_id' => 'integer',
         'messages_count' => 'integer',
         'user_count' => 'integer',
@@ -97,6 +96,22 @@ class Channel extends AbstractModel
     public function isDirect(): bool
     {
         return $this->type === self::TYPE_DIRECT;
+    }
+
+    /**
+     * Grupo = conversa direta cuja chave não é a de um par: sem chave (grupo
+     * com nome ou que ganhou gente), com o prefixo "g<id>:" (alguém saiu) ou
+     * com mais de dois ids. Só a conversa 1:1 tem a chave "menor,maior".
+     */
+    public function getIsGroupAttribute(): bool
+    {
+        if (! $this->isDirect()) {
+            return false;
+        }
+
+        $key = $this->direct_key;
+
+        return $key === null || str_starts_with($key, 'g') || substr_count($key, ',') >= 2;
     }
 
     public function isPublic(): bool
