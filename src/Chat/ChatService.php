@@ -73,7 +73,7 @@ final class ChatService
         throw new ValidationException([$field => $this->translator->trans('ramon-canela.forum.chat.errors.'.$key, $params)]);
     }
 
-    // ─── Participação ───────────────────────────────────────────────────────
+    // ─── Participação ────────────────────────────────────────────────────────────────────
 
     /**
      * Entra no canal (ou volta a ele). Quem entra começa com tudo lido: o
@@ -280,7 +280,7 @@ final class ChatService
         }
     }
 
-    // ─── Mensagens ──────────────────────────────────────────────────────────
+    // ─── Mensagens ──────────────────────────────────────────────────────────────────────
 
     private function validateText(string $text, bool $hasUploads): string
     {
@@ -430,7 +430,6 @@ final class ChatService
         $thread = new Thread();
         $thread->channel_id = $channel->id;
         $thread->original_message_id = $original->id;
-        $thread->original_message_user_id = $original->user_id;
         $thread->last_message_id = $original->id;
         $thread->replies_count = 0;
         $thread->save();
@@ -708,7 +707,7 @@ final class ChatService
         }
     }
 
-    // ─── Canais ─────────────────────────────────────────────────────────────
+    // ─── Canais ──────────────────────────────────────────────────────────────────────
 
     /** @param array<string, mixed> $attributes */
     public function createChannel(User $actor, array $attributes): Channel
@@ -955,7 +954,6 @@ final class ChatService
 
         $channel = new Channel();
         $channel->type = Channel::TYPE_DIRECT;
-        $channel->is_group = $isGroup;
         $channel->name = $name !== '' ? mb_substr($name, 0, Channel::NAME_MAX_LENGTH) : null;
         $channel->slug = $name !== '' ? mb_substr(Str::slug($name), 0, 100) : 'dm';
         $channel->threading_enabled = true;

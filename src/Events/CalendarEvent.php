@@ -21,6 +21,7 @@ use Flarum\Post\Post;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 /**
  * O evento do primeiro post de uma discussão (o `[event]`).
@@ -30,7 +31,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  *
  * @property int $id
  * @property int $post_id
- * @property int $discussion_id
  * @property int|null $user_id
  * @property string|null $name
  * @property Carbon $starts_at
@@ -78,7 +78,6 @@ class CalendarEvent extends AbstractModel
     protected $casts = [
         'id' => 'integer',
         'post_id' => 'integer',
-        'discussion_id' => 'integer',
         'user_id' => 'integer',
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
@@ -103,11 +102,13 @@ class CalendarEvent extends AbstractModel
     }
 
     /**
-     * @return BelongsTo<Discussion, $this>
+     * A discussão sai do post: o evento guarda só `post_id`.
+     *
+     * @return HasOneThrough<Discussion, Post, $this>
      */
-    public function discussion(): BelongsTo
+    public function discussion(): HasOneThrough
     {
-        return $this->belongsTo(Discussion::class);
+        return $this->hasOneThrough(Discussion::class, Post::class, 'id', 'id', 'post_id', 'discussion_id');
     }
 
     /**

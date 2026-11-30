@@ -75,7 +75,6 @@ final class SyncPostEvent
         }
 
         $calendarEvent->post_id = $post->id;
-        $calendarEvent->discussion_id = $post->discussion_id;
         $calendarEvent->user_id ??= $post->user_id;
 
         foreach ($data as $column => $value) {

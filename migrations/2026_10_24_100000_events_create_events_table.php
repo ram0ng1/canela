@@ -28,7 +28,6 @@ return Migration::createTable(
     function (Blueprint $table) {
         $table->increments('id');
         $table->unsignedInteger('post_id')->unique();
-        $table->unsignedInteger('discussion_id');
         $table->unsignedInteger('user_id')->nullable();
         $table->string('name', 200)->nullable();
         $table->dateTime('starts_at');
@@ -49,12 +48,10 @@ return Migration::createTable(
         $table->dateTime('reminded_start')->nullable();
         $table->timestamps();
 
-        $table->index('discussion_id');
         // "Próximos eventos" e o lembrete varrem por aqui.
         $table->index(['starts_at', 'recurrence']);
 
         $table->foreign('post_id')->references('id')->on('posts')->cascadeOnDelete();
-        $table->foreign('discussion_id')->references('id')->on('discussions')->cascadeOnDelete();
         $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
     }
 );
