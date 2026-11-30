@@ -62,6 +62,7 @@ final class SendEventReminders extends Command
                 ->where(static fn ($single) => $single->whereNull('recurrence')->whereBetween('starts_at', [$now, $horizon]))
                 ->orWhere(static fn ($recurring) => $recurring->whereNotNull('recurrence')->where('starts_at', '<=', $horizon)
                     ->where(static fn ($until) => $until->whereNull('recurrence_until')->orWhere('recurrence_until', '>=', $now))))
+            ->with('discussion')
             ->get();
 
         foreach ($events as $event) {
@@ -79,7 +80,7 @@ final class SendEventReminders extends Command
             $event->reminded_start = $start;
             $event->save();
 
-            $discussion = Discussion::query()->find($event->discussion_id);
+            $discussion = $event->discussion;
 
             if (! $discussion || ! $settings->appliesTo($discussion)) {
                 continue;

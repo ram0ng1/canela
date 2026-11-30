@@ -30,6 +30,7 @@ use Flarum\Api\Resource\PostResource;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
 use Flarum\Post\Event\Posted;
+use Flarum\Post\Post;
 use Flarum\Post\Event\Revised;
 use Ramon\Canela\Events\Access\CalendarEventPolicy;
 use Ramon\Canela\Events\Access\ScopeCalendarEventVisibility;
@@ -69,7 +70,8 @@ return [
         }),
 
     (new Extend\Model(Discussion::class))
-        ->hasOne('canelaEvent', CalendarEvent::class, 'discussion_id'),
+        // O evento é do post; a discussão o alcança por ele (sem `discussion_id` próprio).
+        ->relationship('canelaEvent', static fn (Discussion $discussion) => $discussion->hasOneThrough(CalendarEvent::class, Post::class, 'discussion_id', 'post_id', 'id', 'id')),
 
     (new Extend\Event())
         ->listen(Posted::class, SyncPostEvent::class)
