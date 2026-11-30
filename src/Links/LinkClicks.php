@@ -128,7 +128,6 @@ final class LinkClicks
     {
         $this->db->table(self::TABLE)->insert([
             'post_id' => $post->id,
-            'discussion_id' => $post->discussion_id,
             'user_id' => $userId,
             'url_hash' => self::hash($url),
             'url' => $url,
@@ -195,7 +194,7 @@ final class LinkClicks
 
             $rows = $this->db->table(self::TABLE.' as c')
                 ->join('posts as p', 'p.id', '=', 'c.post_id')
-                ->where('c.discussion_id', $discussionId)
+                ->where('p.discussion_id', $discussionId)
                 ->where('p.type', 'comment')
                 ->whereNull('p.hidden_at')
                 ->where('p.is_private', false)
