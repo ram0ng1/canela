@@ -73,7 +73,7 @@ final class ChatService
         throw new ValidationException([$field => $this->translator->trans('ramon-canela.forum.chat.errors.'.$key, $params)]);
     }
 
-    // ─── Participação ───────────────────────────────────────────────────────
+    // ─── Participação ────────────────────────────────────────────────────────────────────
 
     /**
      * Entra no canal (ou volta a ele). Quem entra começa com tudo lido: o
@@ -280,7 +280,7 @@ final class ChatService
         }
     }
 
-    // ─── Mensagens ──────────────────────────────────────────────────────────
+    // ─── Mensagens ──────────────────────────────────────────────────────────────────────
 
     private function validateText(string $text, bool $hasUploads): string
     {
@@ -707,7 +707,7 @@ final class ChatService
         }
     }
 
-    // ─── Canais ─────────────────────────────────────────────────────────────
+    // ─── Canais ──────────────────────────────────────────────────────────────────────
 
     /** @param array<string, mixed> $attributes */
     public function createChannel(User $actor, array $attributes): Channel
