@@ -65,7 +65,7 @@ Perfis (atores): **Visitante** (não autenticado), **Membro**, **Moderador**, **
 
 ## Regras de negócio
 
-- **RG1 – Contador é cache**: `*_count` e `view_count` são cópias derivadas; a origem manda e o comando de reconciliação corrige significâncias. Exceções que não são recalculáveis estão documentadas nas migrations.
+- **RG1 – Contador é cache**: `*_count` e `view_count` são cópias derivadas; a origem manda e o comando de reconciliação corrige divergências. Exceções que não são recalculáveis estão documentadas nas migrations.
 - **RG2 – Autoria preservada**: ao excluir um usuário, conteúdo é mantido (`SET NULL`); dados pessoais de uso (rascunhos, favoritos, assinaturas) são removidos em cascata.
 - **RG3 – Visibilidade da IA**: conversa e mensagens da IA só são visíveis ao dono (e a quem tiver a permissão específica).
 - **RG4 – Limite de IA**: cada usuário tem um limite diário de uso (`canela_ai_usage`, `canela_ai_translation_usage`); acima dele a requisição é recusada.
