@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definicoes" targetNamespace="http://canela.ramonguilherme.com.br">
+  <collaboration id="Colaboracao">
+    <participant id="Pool" name="Conversar com a IA (UC15)" processRef="Processo"/>
+  </collaboration>
+  <process id="Processo" isExecutable="false">
+    <laneSet id="Raias">
+      <lane id="Raia0" name="Membro">
+        <flowNodeRef>i</flowNodeRef>
+        <flowNodeRef>enviar</flowNodeRef>
+        <flowNodeRef>ler</flowNodeRef>
+        <flowNodeRef>f1</flowNodeRef>
+      </lane>
+      <lane id="Raia1" name="Sistema">
+        <flowNodeRef>limite</flowNodeRef>
+        <flowNodeRef>recusar</flowNodeRef>
+        <flowNodeRef>chamar</flowNodeRef>
+        <flowNodeRef>gravar</flowNodeRef>
+        <flowNodeRef>f2</flowNodeRef>
+      </lane>
+      <lane id="Raia2" name="Provedor de IA">
+        <flowNodeRef>gerar</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="i" name="Membro faz uma pergunta"/>
+    <task id="enviar" name="Enviar a mensagem"/>
+    <exclusiveGateway id="limite" name="Dentro do limite diário?"/>
+    <task id="recusar" name="Recusar e avisar"/>
+    <task id="chamar" name="Montar o contexto e chamar o modelo"/>
+    <task id="gerar" name="Gerar a resposta (usa ferramentas se preciso)"/>
+    <task id="gravar" name="Gravar as mensagens e somar o uso"/>
+    <task id="ler" name="Ler a resposta em fluxo"/>
+    <endEvent id="f1" name="Resposta entregue"/>
+    <endEvent id="f2" name="Pedido recusado"/>
+    <sequenceFlow id="Fluxo0" sourceRef="i" targetRef="enviar"/>
+    <sequenceFlow id="Fluxo1" sourceRef="enviar" targetRef="limite"/>
+    <sequenceFlow id="Fluxo2" sourceRef="limite" targetRef="chamar" name="sim"/>
+    <sequenceFlow id="Fluxo3" sourceRef="limite" targetRef="recusar" name="não"/>
+    <sequenceFlow id="Fluxo4" sourceRef="chamar" targetRef="gerar"/>
+    <sequenceFlow id="Fluxo5" sourceRef="gerar" targetRef="gravar"/>
+    <sequenceFlow id="Fluxo6" sourceRef="gravar" targetRef="ler"/>
+    <sequenceFlow id="Fluxo7" sourceRef="ler" targetRef="f1"/>
+    <sequenceFlow id="Fluxo8" sourceRef="recusar" targetRef="f2"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagrama">
+    <bpmndi:BPMNPlane id="Plano" bpmnElement="Colaboracao">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="0" y="0" width="1465" height="510"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Raia0_di" bpmnElement="Raia0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1435" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Raia1_di" bpmnElement="Raia1" isHorizontal="true"><dc:Bounds x="30" y="170" width="1435" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Raia2_di" bpmnElement="Raia2" isHorizontal="true"><dc:Bounds x="30" y="340" width="1435" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_di" bpmnElement="i"><dc:Bounds x="177" y="67" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="enviar_di" bpmnElement="enviar"><dc:Bounds x="290" y="43" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="limite_di" bpmnElement="limite"><dc:Bounds x="500" y="230" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="recusar_di" bpmnElement="recusar"><dc:Bounds x="620" y="253" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="chamar_di" bpmnElement="chamar"><dc:Bounds x="620" y="173" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gerar_di" bpmnElement="gerar"><dc:Bounds x="785" y="383" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gravar_di" bpmnElement="gravar"><dc:Bounds x="950" y="213" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ler_di" bpmnElement="ler"><dc:Bounds x="1115" y="43" width="140" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="f1_di" bpmnElement="f1"><dc:Bounds x="1332" y="67" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="f2_di" bpmnElement="f2"><dc:Bounds x="837" y="277" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Fluxo0_di" bpmnElement="Fluxo0"><di:waypoint x="213" y="85"/><di:waypoint x="290" y="85"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo1_di" bpmnElement="Fluxo1"><di:waypoint x="430" y="85"/><di:waypoint x="484" y="85"/><di:waypoint x="484" y="255"/><di:waypoint x="500" y="255"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo2_di" bpmnElement="Fluxo2"><di:waypoint x="525" y="230"/><di:waypoint x="525" y="215"/><di:waypoint x="620" y="215"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo3_di" bpmnElement="Fluxo3"><di:waypoint x="525" y="280"/><di:waypoint x="525" y="295"/><di:waypoint x="620" y="295"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo4_di" bpmnElement="Fluxo4"><di:waypoint x="760" y="215"/><di:waypoint x="769" y="215"/><di:waypoint x="769" y="425"/><di:waypoint x="785" y="425"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo5_di" bpmnElement="Fluxo5"><di:waypoint x="925" y="425"/><di:waypoint x="934" y="425"/><di:waypoint x="934" y="255"/><di:waypoint x="950" y="255"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo6_di" bpmnElement="Fluxo6"><di:waypoint x="1090" y="255"/><di:waypoint x="1099" y="255"/><di:waypoint x="1099" y="85"/><di:waypoint x="1115" y="85"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo7_di" bpmnElement="Fluxo7"><di:waypoint x="1255" y="85"/><di:waypoint x="1332" y="85"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo8_di" bpmnElement="Fluxo8"><di:waypoint x="760" y="295"/><di:waypoint x="837" y="295"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
