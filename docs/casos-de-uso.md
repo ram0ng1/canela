@@ -360,3 +360,47 @@ Pré-condição comum: o Canela está habilitado e o usuário tem a permissão d
 | CT10 | UC17 | Tradução existente é reutilizada. |
 | CT11 | UC19 | A resposta da API não traz a chave. |
 | CT12 | UC20 | Contador adulterado volta ao valor real; `--dry-run` não altera. |
+
+
+## Diagramas de caso de uso (um por UC, estilo Figura 20 do TCC)
+
+![UC01](img/casos-de-uso/uc01.png)
+
+![UC02](img/casos-de-uso/uc02.png)
+
+![UC03](img/casos-de-uso/uc03.png)
+
+![UC04](img/casos-de-uso/uc04.png)
+
+![UC05](img/casos-de-uso/uc05.png)
+
+![UC06](img/casos-de-uso/uc06.png)
+
+![UC07](img/casos-de-uso/uc07.png)
+
+![UC08](img/casos-de-uso/uc08.png)
+
+![UC09](img/casos-de-uso/uc09.png)
+
+![UC10](img/casos-de-uso/uc10.png)
+
+![UC11](img/casos-de-uso/uc11.png)
+
+![UC12](img/casos-de-uso/uc12.png)
+
+![UC13](img/casos-de-uso/uc13.png)
+
+![UC14](img/casos-de-uso/uc14.png)
+
+![UC15](img/casos-de-uso/uc15.png)
+
+![UC16](img/casos-de-uso/uc16.png)
+
+![UC17](img/casos-de-uso/uc17.png)
+
+![UC18](img/casos-de-uso/uc18.png)
+
+![UC19](img/casos-de-uso/uc19.png)
+
+![UC20](img/casos-de-uso/uc20.png)
+

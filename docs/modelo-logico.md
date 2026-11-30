@@ -529,3 +529,19 @@ Tabelas de mensagens diretas (`canela_dialog_events`, `canela_dialog_message_rea
 - **Cache**: contadores estão marcados e reconciliáveis; os que não dá para recalcular (`canela_view_count`, `summary_post_count`, `canela_ai_conversations.message_count`) estão documentados nas migrations.
 - **Não normalizado de propósito**: `canela_ai_messages.model` e `*_tokens`, e `canela_templates.fields` (JSON em texto), ficam juntos porque separar só burocratizaria sem ganho.
 - **Acoplamento fraco**: `canela_system_messages.dialog_message_id` e `canela_chat_uploads.message_id` não têm FK declarada nas migrations.
+
+
+## Diagramas no visual do MySQL Workbench (Figura 25 do TCC)
+
+Gerados por `docs/ferramentas/diagramas_png.mjs` a partir do schema real (`schema.json`, extraído das migrations). Dicionário de dados completo em [dicionario-de-dados.md](dicionario-de-dados.md).
+
+![01-nucleo](img/modelo-logico-workbench/01-nucleo.png)
+
+![02-distintivos](img/modelo-logico-workbench/02-distintivos.png)
+
+![03-chat](img/modelo-logico-workbench/03-chat.png)
+
+![04-ia-traducao](img/modelo-logico-workbench/04-ia-traducao.png)
+
+![05-convites-eventos-relatos](img/modelo-logico-workbench/05-convites-eventos-relatos.png)
+
