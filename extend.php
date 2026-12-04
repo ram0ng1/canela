@@ -388,6 +388,13 @@ return [
     // O SVG próprio do indicador de carregamento é limpo antes de ir ao banco.
     (new Extend\Event())->listen(\Flarum\Settings\Event\Saving::class, SanitizeLoaderSetting::class),
 
+    // Os `*_count` são cache de linhas filhas: toda semana volta ao valor real.
+    (new Extend\Console())
+        ->command(\Ramon\Canela\Support\Console\ReconcileCountersCommand::class)
+        ->schedule(\Ramon\Canela\Support\Console\ReconcileCountersCommand::class, static function (\Illuminate\Console\Scheduling\Event $event): void {
+            $event->weeklyOn(0, '04:00')->withoutOverlapping();
+        }),
+
     // Rota do tema que outra extensão já ocupa (/chat, /search…) sai, em vez
     // de derrubar o fórum com BadRouteException.
     (new Extend\ServiceProvider())->register(RouteConflictGuard::class),

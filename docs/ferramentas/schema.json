@@ -1,0 +1,3763 @@
+{
+    "tabelas": {
+        "canela_ai_conversations": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "persona",
+                    "tipo": "varchar(50)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "message_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_embeddings": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "model",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "digest",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "vector",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_messages": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "conversation_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "role",
+                    "tipo": "varchar(20)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "content",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "tools",
+                    "tipo": "longtext",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "model",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "input_tokens",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "output_tokens",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "conversation_id",
+                    "tabela": "canela_ai_conversations",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_page_translations": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "source",
+                    "tipo": "varchar(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "html",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_ai_post_locales": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "source",
+                    "tipo": "varchar(10)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_post_translations": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "content_html",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "model",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_summaries": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "summary",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "summary_post_number",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "summary_post_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "summary_model",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "summary_updated_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "gist",
+                    "tipo": "varchar(500)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "gist_post_number",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "gist_updated_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_title_translations": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_locale",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "source_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_ai_translation_usage": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "day",
+                    "tipo": "date",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "requests",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "input_tokens",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "output_tokens",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_ai_usage": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "day",
+                    "tipo": "date",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "requests",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "input_tokens",
+                    "tipo": "bigint(20) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "output_tokens",
+                    "tipo": "bigint(20) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_assistant_pending": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "actor_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "due_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "actor_id",
+                    "tabela": "users",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_badges": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "slug",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "description",
+                    "tipo": "varchar(500)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "long_description",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "icon",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": "'fas fa-certificate'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "type",
+                    "tipo": "varchar(10)",
+                    "nulo": false,
+                    "padrao": "'bronze'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "grouping",
+                    "tipo": "varchar(30)",
+                    "nulo": false,
+                    "padrao": "'other'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "multiple_grant",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "enabled",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "listable",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "system",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "image_url",
+                    "tipo": "varchar(500)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "allow_title",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "manual_grant",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_badge_groupings": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_badge_types": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_bookmarks": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "reminder_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "reminded_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_bug_reports": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "kind",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": "'bug'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "status",
+                    "tipo": "varchar(20)",
+                    "nulo": false,
+                    "padrao": "'open'",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "description",
+                    "tipo": "text",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "current_text",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "suggested_text",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "url",
+                    "tipo": "varchar(1000)",
+                    "nulo": false,
+                    "padrao": "''",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(200)",
+                    "nulo": false,
+                    "padrao": "''",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "context",
+                    "tipo": "mediumtext",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "region_path",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "full_path",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "admin_note",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_bug_report_kinds": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_bug_report_statuses": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_channel_types": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_chat_channels": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "type",
+                    "tipo": "varchar(20)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "tag_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "slug",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "description",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "emoji",
+                    "tipo": "varchar(64)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "status",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "threading_enabled",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "allow_channel_wide_mentions",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "auto_join",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "direct_key",
+                    "tipo": "varchar(191)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "messages_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_by_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "created_by_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_memberships": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "channel_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "following",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "muted",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "notification_level",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "starred",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_read_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_viewed_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_viewed_pins_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "channel_id",
+                    "tabela": "canela_chat_channels",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_mentions": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "kind",
+                    "tipo": "varchar(10)",
+                    "nulo": false,
+                    "padrao": "'user'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "message_id",
+                    "tabela": "canela_chat_messages",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_messages": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "channel_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "thread_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "in_reply_to_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "message",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "cooked",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_editor_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "edited_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "deleted_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "deleted_by_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "channel_id",
+                    "tabela": "canela_chat_channels",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_pins": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "channel_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "pinned_by_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "channel_id",
+                    "tabela": "canela_chat_channels",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "message_id",
+                    "tabela": "canela_chat_messages",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "pinned_by_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_reactions": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "emoji",
+                    "tipo": "varchar(64)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "message_id",
+                    "tabela": "canela_chat_messages",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_threads": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "channel_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "original_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "replies_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "status",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "channel_id",
+                    "tabela": "canela_chat_channels",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "original_message_id",
+                    "tabela": "canela_chat_messages",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_thread_memberships": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "thread_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "last_read_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "notification_level",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": false,
+                    "padrao": "2",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "thread_id",
+                    "tabela": "canela_chat_threads",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_chat_uploads": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "path",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "original_name",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "mime",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "size",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "width",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "height",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_dialog_events": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "dialog_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "type",
+                    "tipo": "varchar(32)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "target_user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "target_group_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "dialog_id",
+                    "tabela": "dialogs",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "target_user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_drafts": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "draft_key",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "data",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_events": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(200)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "starts_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "ends_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "timezone",
+                    "tipo": "varchar(64)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "status",
+                    "tipo": "varchar(20)",
+                    "nulo": false,
+                    "padrao": "'public'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "recurrence",
+                    "tipo": "varchar(30)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "recurrence_until",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "url",
+                    "tipo": "varchar(1000)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "location",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "description",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "max_attendees",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "chat_enabled",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "chat_channel_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "going_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "interested_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "not_going_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "reminded_start",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_event_invitees": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "event_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "status",
+                    "tipo": "varchar(20)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "event_id",
+                    "tabela": "canela_events",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_event_types": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_invitee_statuses": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_invites": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "code",
+                    "tipo": "varchar(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "max_redemptions",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "1",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "redemption_count",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "expires_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_invite_redemptions": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "invite_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "invite_id",
+                    "tabela": "canela_invites",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_links": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "url_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "url",
+                    "tipo": "varchar(2000)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_link_clicks": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "url_hash",
+                    "tipo": "char(40)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "url",
+                    "tipo": "varchar(2000)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_locales": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "code",
+                    "tipo": "varchar(16)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "smallint(5) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_me_too": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_post_revisions": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "revision",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "content",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_push_subscriptions": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "endpoint_hash",
+                    "tipo": "char(64)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "UNI",
+                    "extra": ""
+                },
+                {
+                    "nome": "endpoint",
+                    "tipo": "text",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "public_key",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "auth_token",
+                    "tipo": "varchar(255)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_system_messages": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "type",
+                    "tipo": "varchar(64)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "dialog_message_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_templates": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "kind",
+                    "tipo": "varchar(10)",
+                    "nulo": false,
+                    "padrao": "'text'",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "body",
+                    "tipo": "mediumtext",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "fields",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "required",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "position",
+                    "tipo": "int(11)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "created_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "updated_at",
+                    "tipo": "timestamp",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "canela_template_tag": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "template_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "tag_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "template_id",
+                    "tabela": "canela_templates",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_topic_views": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "ip_hash",
+                    "tipo": "varchar(64)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "viewed_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_topic_view_stats": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "date",
+                    "tipo": "date",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "anonymous_views",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "logged_in_views",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "discussion_id",
+                    "tabela": "discussions",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_user_badges": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "badge_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "post_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "granted_at",
+                    "tipo": "datetime",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "reason",
+                    "tipo": "varchar(500)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "granted_by_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "badge_id",
+                    "tabela": "canela_badges",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "granted_by_id",
+                    "tabela": "users",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "post_id",
+                    "tabela": "posts",
+                    "ref": "id"
+                },
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "canela_user_visits": {
+            "core": false,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "visited_at",
+                    "tipo": "date",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "posts_read",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "time_read",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "mobile",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "user_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "dialogs": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_title",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_view_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_group_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "dialog_user": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "dialog_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_archived_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_via_group",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_notification_level",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "discussions": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "title",
+                    "tipo": "varchar(200)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "comment_count",
+                    "tipo": "int(11)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "participant_count",
+                    "tipo": "int(11)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_view_count",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_assignee_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "MUL",
+                    "extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "coluna": "canela_assignee_id",
+                    "tabela": "users",
+                    "ref": "id"
+                }
+            ]
+        },
+        "discussion_user": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "user_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_marked_unread_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "groups": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "name_singular",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "group_permission": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "group_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "permission",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "posts": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "discussion_id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "content",
+                    "tipo": "mediumtext",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_notice",
+                    "tipo": "varchar(16)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_notice_since",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "settings": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "key",
+                    "tipo": "varchar(100)",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": ""
+                },
+                {
+                    "nome": "value",
+                    "tipo": "mediumtext",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "tags": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "name",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "users": {
+            "core": true,
+            "colunas": [
+                {
+                    "nome": "id",
+                    "tipo": "int(10) unsigned",
+                    "nulo": false,
+                    "padrao": null,
+                    "chave": "PRI",
+                    "extra": "auto_increment"
+                },
+                {
+                    "nome": "username",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "email",
+                    "tipo": "varchar(150)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "avatar_url",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_bio",
+                    "tipo": "text",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_location",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_website",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_title",
+                    "tipo": "varchar(60)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_status_emoji",
+                    "tipo": "varchar(32)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_status_text",
+                    "tipo": "varchar(100)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_status_until",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_cover_url",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_card_bg_url",
+                    "tipo": "varchar(255)",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_birthday",
+                    "tipo": "date",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_trust_level",
+                    "tipo": "tinyint(3) unsigned",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "MUL",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_trust_level_locked",
+                    "tipo": "tinyint(1)",
+                    "nulo": false,
+                    "padrao": "0",
+                    "chave": "",
+                    "extra": ""
+                },
+                {
+                    "nome": "canela_trust_level_at",
+                    "tipo": "datetime",
+                    "nulo": true,
+                    "padrao": "NULL",
+                    "chave": "",
+                    "extra": ""
+                }
+            ],
+            "fks": []
+        }
+    },
+    "falhas": []
+}
