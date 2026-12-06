@@ -37,8 +37,10 @@ use Ramon\Chat\Message;
 /**
  * O que o tema faz em volta de rotas do próprio ramon/chat, sem tocar nele:
  *
- * - `POST /api/chat/direct` (antes): o limite de participantes do admin e a
- *   recusa de MD com quem não pode usar o chat ou o desligou;
+ * - `POST /api/chat-channels/direct` (antes): o limite de participantes do
+ *   admin e a recusa de MD com quem não pode usar o chat ou o desligou. Vale
+ *   também para `POST /api/chat/direct`, a rota de antes do ramon/chat 0.5.0
+ *   (alias depreciado desde a 0.5.1);
  * - `POST /api/chat-channels/{id}/read` e `chat-threads/{id}/read` (depois):
  *   os avisos do sino daquele canal ou fio ficam lidos;
  * - `GET /api/chat-channels` (antes): o auto-join preguiçoso;
@@ -50,8 +52,14 @@ use Ramon\Chat\Message;
  */
 final class RamonChatMiddleware implements MiddlewareInterface
 {
-    private const ROUTES = [
+    /** As rotas que abrem uma conversa direta: a do recurso de canais e os nomes antigos. */
+    private const DIRECT_ROUTES = [
+        'chat-channels.startDirect' => true,
+        'chat.direct.legacy' => true,
         'chat.direct.start' => true,
+    ];
+
+    private const ROUTES = self::DIRECT_ROUTES + [
         'chat-channels.read' => true,
         'chat-threads.read' => true,
         'chat-channels.index' => true,
@@ -80,7 +88,7 @@ final class RamonChatMiddleware implements MiddlewareInterface
 
         $settings = $this->container->make(RamonChatSettings::class);
 
-        if ($route === 'chat.direct.start' && $settings->enabled('dm_guard')) {
+        if (isset(self::DIRECT_ROUTES[$route]) && $settings->enabled('dm_guard')) {
             // Lança ValidationException (422), tratada pelo HandleErrors da API.
             $this->guardDirect($request, $actor, $settings);
         }

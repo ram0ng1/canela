@@ -134,9 +134,19 @@ export function openRoute(name: string): void {
 }
 
 /**
+ * A resposta traz o canal inteiro (dá para pôr no store sem buscar de novo):
+ * o documento do `/chat-channels/direct` do ramon/chat 0.5+, ou o
+ * `meta.serialized` dos endpoints de antes.
+ */
+export function isChannelDocument(payload: any): boolean {
+  return Boolean(payload?.meta?.serialized || (payload?.data?.type === 'chat-channels' && payload?.data?.attributes));
+}
+
+/**
  * Abre (ou cria) a conversa direta com estas pessoas — o mesmo fluxo do
  * `startDirectMessage` do ramon/chat, que só aceita uma pessoa: aqui cabem
- * várias (a MD em grupo). O POST devolve o canal serializado.
+ * várias (a MD em grupo). O POST (`/chat-channels/direct`) devolve o canal
+ * serializado.
  */
 export async function startDirect(userIds: number[]): Promise<boolean> {
   const state = chatState();
@@ -145,7 +155,7 @@ export async function startDirect(userIds: number[]): Promise<boolean> {
 
   const payload = await app.request<any>({
     method: 'POST',
-    url: `${app.forum.attribute<string>('apiUrl')}/chat/direct`,
+    url: `${app.forum.attribute<string>('apiUrl')}/chat-channels/direct`,
     body: { data: { attributes: { userIds } } },
   });
 
@@ -155,7 +165,7 @@ export async function startDirect(userIds: number[]): Promise<boolean> {
 
   let channel: RamonChannel | null = null;
 
-  if (payload?.meta?.serialized) {
+  if (isChannelDocument(payload)) {
     try {
       channel = app.store.pushPayload(payload) as unknown as RamonChannel;
     } catch {
