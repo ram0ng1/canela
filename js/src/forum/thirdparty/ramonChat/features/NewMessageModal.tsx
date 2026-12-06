@@ -3,7 +3,7 @@
  * escolhidas em pílulas, o contador "2/20 participantes", o nome do chat em
  * grupo (opcional, com duas pessoas ou mais) e "Anotar algo" (a MD consigo
  * mesmo). Uma pessoa abre a MD com ela; várias, o chat em grupo — tudo pelo
- * `/api/chat/direct` do ramon/chat, que acha a conversa que já existe.
+ * `/api/chat-channels/direct` do ramon/chat, que acha a conversa que já existe.
  *
  * Chunk próprio: aberto por `openNewMessage()` (newMessage.ts).
  */
@@ -17,7 +17,7 @@ import classList from 'flarum/common/utils/classList';
 import type User from 'flarum/common/models/User';
 import type Mithril from 'mithril';
 
-import { chatState, openChannel } from '../bridge';
+import { chatState, isChannelDocument, openChannel } from '../bridge';
 import { apiUrl, ct, dmMax, feature, rt } from './flags';
 
 const SEARCH_DELAY = 200;
@@ -218,7 +218,7 @@ export default class NewMessageModal extends Modal<IInternalModalAttrs> {
 
     let channel: any = null;
 
-    if (payload?.meta?.serialized) {
+    if (isChannelDocument(payload)) {
       try {
         channel = app.store.pushPayload(payload);
       } catch {
@@ -240,7 +240,7 @@ export default class NewMessageModal extends Modal<IInternalModalAttrs> {
     try {
       const payload = await app.request<any>({
         method: 'POST',
-        url: apiUrl('/chat/direct'),
+        url: apiUrl('/chat-channels/direct'),
         body: { data: { attributes: { userIds: users.map((user) => Number(user.id())) } } },
       });
 

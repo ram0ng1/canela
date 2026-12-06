@@ -31,6 +31,9 @@
         "flarum/core": "^2.0.0",
         "minishlink/web-push": "^9.0"
     },
+    "conflict": {
+        "ernestdefoe/wardrobe": "<1.1.7"
+    },
     "require-dev": {
         "flarum/tags": "^2.0.0",
         "flarum/messages": "^2.0.0",
@@ -39,8 +42,8 @@
         "roave/security-advisories": "dev-latest",
         "fof/pages": "^2.0",
         "fof/polls": "^3.0",
-        "ernestdefoe/wardrobe": "^1.1",
-        "ramon/chat": "^0.4",
+        "ernestdefoe/wardrobe": "^1.1.7",
+        "ramon/chat": "^0.4 || ^0.5",
         "flarum/testing": "^2.0",
         "flarum/phpstan": "^2.0",
         "flarum/suspend": "^2.0.0",

@@ -26,8 +26,8 @@ use Ramon\Chat\Service\MembershipManager;
 
 /**
  * `POST /api/chat-channels/canela-self`: a MD consigo mesmo ("Anotar algo"),
- * um endpoint de ação no recurso de canais do ramon/chat. O `/chat/direct`
- * dele recusa uma lista só com o próprio ator; aqui o canal direto é achado
+ * um endpoint de ação no recurso de canais do ramon/chat. O
+ * `/chat-channels/direct` dele recusa uma lista só com o próprio ator; aqui o canal direto é achado
  * (o que só tem o ator) ou criado, pelo MembershipManager dele.
  *
  * Só para quem entrou (401), com o recurso ligado e a permissão de começar

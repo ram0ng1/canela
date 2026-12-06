@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Ramon\Canela\Support;
 
-use Ernestdefoe\Wardrobe\ThemeAssets;
+use ErnestDefoe\Wardrobe\ThemeAssets;
 use Flarum\Foundation\AbstractServiceProvider;
 use Flarum\Foundation\Config;
 use Flarum\Frontend\Compiler\JsCompiler;
