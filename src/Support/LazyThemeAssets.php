@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Ramon\Canela\Support;
 
-use Ernestdefoe\Wardrobe\CoreAssetSeam;
-use Ernestdefoe\Wardrobe\ThemeAssets;
-use Ernestdefoe\Wardrobe\ThemeRegistry;
-use Ernestdefoe\Wardrobe\WarmThemeAssets;
+use ErnestDefoe\Wardrobe\CoreAssetSeam;
+use ErnestDefoe\Wardrobe\ThemeAssets;
+use ErnestDefoe\Wardrobe\ThemeRegistry;
+use ErnestDefoe\Wardrobe\WarmThemeAssets;
 use Flarum\Frontend\Compiler\RevisionCompiler;
 use Flarum\Frontend\Compiler\VersionerInterface;
 use Flarum\Settings\SettingsRepositoryInterface;
