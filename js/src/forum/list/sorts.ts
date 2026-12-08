@@ -61,6 +61,10 @@ export default function installSorts(): void {
   });
 
   extend(DiscussionListState.prototype, 'requestParams', function (this: DiscussionListState, params) {
+    // Só a lista principal: o perfil (DiscussionsUserPage) cria a dele com
+    // `sort: 'newest'` e não pode virar a aba "Novos" de quem está logado.
+    if (this !== app.discussions) return;
+
     const sort = this.getParams().sort;
 
     if (sort === HOT_SORT && sort in this.sortMap()) {
