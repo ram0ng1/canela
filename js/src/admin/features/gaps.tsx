@@ -222,7 +222,6 @@ const cards: CardDef[] = [
     description: help('sidebar_home_link'),
     keywords: 'início home página inicial homepage destino barra lateral sidebar',
     master: 'canela.sidebar_home_link',
-    dependsOn: 'canela.sidebar_enabled',
     body: () => (
       <>
         <AdminSelect

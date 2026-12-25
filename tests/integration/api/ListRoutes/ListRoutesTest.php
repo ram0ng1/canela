@@ -43,6 +43,39 @@ class ListRoutesTest extends TestCase
     }
 
     /**
+     * Escolhidas como página inicial, as categorias respondem em `/`, com as
+     * tags já na página e o endereço canônico do fórum.
+     */
+    #[Test]
+    public function categorias_como_pagina_inicial(): void
+    {
+        $this->extension('flarum-tags');
+        $this->setting('default_route', '/categories');
+
+        foreach (['/', '/categories'] as $path) {
+            $response = $this->send($this->request('GET', $path));
+            $html = (string) $response->getBody();
+
+            $this->assertEquals(200, $response->getStatusCode(), $path);
+            $this->assertStringContainsString('<link rel="canonical" href="http://localhost">', $html, $path);
+            $this->assertStringContainsString('"type":"tags"', $html, $path);
+        }
+    }
+
+    /**
+     * Fora da página inicial, /categories é o próprio endereço canônico.
+     */
+    #[Test]
+    public function categorias_fora_da_pagina_inicial(): void
+    {
+        $this->extension('flarum-tags');
+
+        $html = (string) $this->send($this->request('GET', '/categories'))->getBody();
+
+        $this->assertStringContainsString('<link rel="canonical" href="http://localhost/categories">', $html);
+    }
+
+    /**
      * O fórum anuncia que os endereços existem.
      */
     #[Test]
