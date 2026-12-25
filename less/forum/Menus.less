@@ -83,6 +83,15 @@
   .Button--link {
     color: var(--cn-link);
   }
+
+  // No rodapé o botão tem texto ("Ver todas as mensagens"): com os 32px dos
+  // botões de ícone do cabeçalho só a primeira letra aparecia.
+  .Button {
+    width: auto;
+    max-width: 100%;
+    padding: 0 10px;
+    border-radius: var(--cn-radius-pill);
+  }
 }
 
 .HeaderList-empty {
