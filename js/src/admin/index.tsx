@@ -16,8 +16,10 @@
  */
 import normalizeRevManifest from '../common/revManifest';
 import app from 'flarum/admin/app';
+import BasicsPage from 'flarum/admin/components/BasicsPage';
+import isExtensionEnabled from 'flarum/admin/utils/isExtensionEnabled';
 import ExtensionPage from 'flarum/admin/components/ExtensionPage';
-import { override } from 'flarum/common/extend';
+import { extend as extendMethod, override } from 'flarum/common/extend';
 
 import adminExtend from './extend';
 
@@ -36,4 +38,14 @@ override(ExtensionPage.prototype, 'submitButton', function (this: ExtensionPage,
 app.initializers.add(EXTENSION_ID, () => {
   // Antes de qualquer chunk: as chaves das revisões no Windows (ver o arquivo).
   normalizeRevManifest();
+
+  // A página de tags do tema entre as opções de "Página inicial" do Básico.
+  extendMethod(BasicsPage as any, 'homePageItems', function (items: any) {
+    if (!isExtensionEnabled('flarum-tags')) return;
+
+    items.add('canelaCategories', {
+      path: '/categories',
+      label: app.translator.trans('ramon-canela.admin.settings.home_page_categories'),
+    });
+  });
 });

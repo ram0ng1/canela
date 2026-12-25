@@ -2,10 +2,10 @@
  * A seção do topo da barra lateral para quem está logado: "⌂ Início",
  * "Tópicos •", "Minhas postagens", "Minhas mensagens (N)" e "Mais".
  *
- * - "Início" leva à página inicial escolhida no admin (a lista, as
- *   categorias ou um endereço). Quando Início e Tópicos dariam no mesmo
- *   lugar, "Tópicos" passa a ser a lista de Recentes explícita
- *   (/?sort=latest), para os dois nunca ficarem ativos juntos.
+ * - "Início" leva ao destino escolhido no admin (a página inicial do fórum,
+ *   as categorias ou um endereço). Quando Início e Tópicos dariam no mesmo
+ *   lugar, fica só o Início. Sem a barra lateral, ele entra na navegação da
+ *   página, a do core.
  * - "Minhas mensagens" (flarum/messages) ganha a contagem de conversas não
  *   lidas e fica ativa também dentro de uma conversa; o link "Mensagens" que
  *   o flarum/messages põe na navegação some daqui, porque repetiria o mesmo.
@@ -15,6 +15,7 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import IndexPage from 'flarum/forum/components/IndexPage';
+import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import LinkButton from 'flarum/common/components/LinkButton';
 import type Discussion from 'flarum/common/models/Discussion';
 import type ItemList from 'flarum/common/utils/ItemList';
@@ -23,6 +24,7 @@ import type Mithril from 'mithril';
 import CanelaSidebar from '../components/CanelaSidebar';
 import { forumString } from './settings';
 import { forumBool, isExtensionEnabled, t } from '../utils/settings';
+import { homeRouteName } from '../utils/home';
 import { categoriesRouteName, categoriesUrl, currentTag, isTagsEnabled } from '../utils/tags';
 import { draftCount, draftsOn } from '../features/composer/drafts/fofDrafts';
 
@@ -41,9 +43,13 @@ function onIndexWithoutFilter(): boolean {
   return app.current.matches(IndexPage) && app.current.get('routeName') === 'index' && !currentTag();
 }
 
+/** O Início e "Todas as Discussões" levam à mesma lista. */
+function homeIsList(): boolean {
+  return homeTarget() === 'index' && homeRouteName() === 'index';
+}
+
 function homeLink(): Mithril.Children {
   const target = homeTarget();
-  const sort = app.search.state.params().sort;
 
   if (target === 'url') {
     const href = forumString('canelaSidebarHomeUrl');
@@ -55,8 +61,10 @@ function homeLink(): Mithril.Children {
     );
   }
 
-  const href = target === 'categories' ? categoriesUrl() : app.route('index');
-  const active = target === 'categories' ? app.current.get('routeName') === categoriesRouteName() : onIndexWithoutFilter() && !sort;
+  const href = target === 'categories' ? categoriesUrl() : app.route(homeRouteName());
+  const active = homeIsList()
+    ? onIndexWithoutFilter() && !app.search.state.params().sort
+    : app.current.get('routeName') === (target === 'categories' ? categoriesRouteName() : homeRouteName());
 
   return (
     <LinkButton href={href} icon="fas fa-house" active={active}>
@@ -104,13 +112,37 @@ function tagsWithNews(): Set<string> {
   return ids;
 }
 
+/**
+ * Sem a barra lateral do tema, a navegação é a do core, no alto da página: ela
+ * ganha o "Início" (a não ser que ele repita "Todas as Discussões") e perde o
+ * "Iniciar discussão" onde a barra da lista já tem o dela.
+ */
+function installPageNav(): void {
+  extend(IndexSidebar.prototype, 'navItems', function (items: ItemList<Mithril.Children>) {
+    if (forumBool('canelaSidebarEnabled', true) || !forumBool('canelaSidebarHomeLink', true) || homeIsList()) return;
+
+    items.add('canelaHome', homeLink(), 110);
+  });
+
+  extend(IndexSidebar.prototype, 'items', function (items: ItemList<Mithril.Children>) {
+    // A barra da lista só mostra o botão a quem está logado.
+    if (forumBool('canelaSidebarEnabled', true) || !app.session.user || !items.has('newDiscussion')) return;
+
+    const categories = isTagsEnabled() && app.current.get('routeName') === categoriesRouteName();
+
+    if (categories || app.current.matches(IndexPage)) items.remove('newDiscussion');
+  });
+}
+
 export default function installSidebarHome(): void {
+  installPageNav();
+
   extend(CanelaSidebar.prototype, 'communityItems', function (items: ItemList<Mithril.Children>) {
     if (forumBool('canelaSidebarHomeLink', true)) {
       items.add('canelaHome', homeLink(), 110);
 
       // Início e "Todas as Discussões" levariam à mesma lista: fica só o Início.
-      if (homeTarget() === 'index' && items.has('topics')) items.remove('topics');
+      if (homeIsList() && items.has('topics')) items.remove('topics');
     }
 
     if (items.has('myMessages')) {

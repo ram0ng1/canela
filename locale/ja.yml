@@ -275,6 +275,11 @@ ramon-canela:
       categories_layout_help: すべてのタグのページでの表示方法です。
       categories_layout_boxes: 'ボックス: 色、説明、子タグ付きのカード'
       categories_layout_list: 'リスト: 最新スレッド付きのタグの表'
+      home_page_label: 'フォーラムのホームページ'
+      home_page_help: 'ロゴとフォーラムのアドレスで開くページです。Flarum の「基本設定」のホームページと同じ設定です。'
+      home_page_all: 'ディスカッション一覧'
+      home_page_categories: 'タグページ'
+      home_page_tags: 'セカンダリタグ（flarum/tags のページ）'
       section_topic_map: スレッドマップ
       topic_map_label: スレッドマップ
       topic_map_help: 最初の投稿の下に、作成日、最後の返信、返信数、参加者をまとめた概要を表示します。
@@ -807,7 +812,7 @@ ramon-canela:
         local_dates_help: "[date=2026-10-20 time=14:00 timezone=\"America/Sao_Paulo\"] で、読者のタイムゾーンの日付と時刻を表示します。キャッシュを消去した後に有効になります。"
         invites_enabled_help: "「招待」の権限（権限）を持つ人は、有効期限と使用回数付きのリンクを、共有と「その他」メニューから作成できます。リンクから参加した人は招待されたユーザーとして表示され、招待した人には「○○さんが招待を承諾しました」と届きます。登録が開放されている必要があります。"
         not_found_page_help: "シンプルなエラーページの代わりに、「おっと！このページは存在しないか、非公開です。」と「ホームに戻る」、検索を表示します。下で選んだテンプレートがデザインと表示するディスカッションを決めます。"
-        sidebar_home_link_help: "サイドバーの最初のリンク。ディスカッション一覧に移動する場合、「すべてのディスカッション」は最新の一覧を開くようになり、2 つが同時に選択状態になりません。"
+        sidebar_home_link_help: 'サイドバーの最初のリンク。サイドバーがない場合は、ページ上部のナビゲーションに表示されます。「すべてのディスカッション」と同じ一覧に移動する場合は、どちらか一方だけが表示されます。'
         backend_off: "これらの機能のバックエンド（extend/gaps.php）はまだサーバーで読み込まれていません。"
         cooked_title: "投稿の内容"
         tables_notice: "Markdown の表（| a | b |）：FoF Formatting で PipeTables をオンにしてください。"
@@ -822,7 +827,7 @@ ramon-canela:
         list_title: "前回の訪問と既読にする"
         sidebar_home_link_label: "「ホーム」リンク"
         sidebar_home_label: "移動先のページ"
-        sidebar_home_index: "ディスカッション一覧（ホームページ）"
+        sidebar_home_index: 'フォーラムのホームページ'
         sidebar_home_categories: "タグ"
         sidebar_home_url_option: "別のアドレス"
         sidebar_title: "追加のリンク"

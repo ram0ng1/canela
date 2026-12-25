@@ -25,6 +25,7 @@ use Flarum\Extend;
 use Flarum\Forum\Content\Index;
 use Flarum\Discussion\Search\DiscussionSearcher;
 use Flarum\Search\Database\DatabaseSearchDriver;
+use Ramon\Canela\ListRoutes\CategoriesContent;
 use Ramon\Canela\ListRoutes\PinStickiedToTop;
 use Ramon\Canela\ListRoutes\RedirectCategory;
 
@@ -41,7 +42,7 @@ return [
         ->route('/top', 'canela.top', Index::class)
         ->route('/new', 'canela.new', Index::class)
         ->route('/unread', 'canela.unread', Index::class)
-        ->route('/categories', 'canela.categories'),
+        ->route('/categories', 'canela.categories', CategoriesContent::class),
 
     (new Extend\Routes('forum'))
         ->get('/c/{path:.+}', 'canela.category_redirect', RedirectCategory::class),

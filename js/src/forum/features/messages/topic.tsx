@@ -41,6 +41,7 @@ import { DialogEventView, DialogMap, DialogNotifications, DialogTimeline, dialog
 import {
   boxesOn,
   boxHref,
+  canSendMessages,
   dialogHref,
   dialogTitle,
   hasProfileRoute,
@@ -109,6 +110,11 @@ function installPage(): void {
           m(flarum.reg.get('flarum-messages', 'forum/components/DialogSection'), {
             key: dialog.id(),
             dialog,
+            // Desde o flarum/messages 2.1 o estado do stream e a mensagem do
+            // link são da página, que os passa à seção; antes, a seção cria os
+            // dela (aqui ficam `undefined` e ela os ignora).
+            state: this.messages,
+            near: this.near,
             onback: () => m.route.set(myMessagesHref()),
           })
         ) : (
@@ -134,6 +140,21 @@ function recordView(dialog: Dialog): void {
     .catch(() => {});
 }
 
+/**
+ * O outro participante não pode responder, e quem vê também não pode escrever
+ * aqui. A conta é do tema porque o método do flarum/messages mudou de
+ * componente no 2.1. Num grupo dele, os outros sempre podem responder.
+ */
+function recipientCannotReply(dialog: Dialog): boolean {
+  if (dialog.attribute<string>('type') === 'group') return false;
+
+  const recipient = dialog.recipient();
+
+  if (!recipient) return true;
+
+  return canSendMessages() && !recipient.attribute<boolean>('canSendAnyMessage') && !dialog.canSendMessage();
+}
+
 function installSection(): void {
   extend(SECTION as any, 'oninit', function (this: any) {
     if (messagesOn() && this.attrs?.dialog) recordView(this.attrs.dialog);
@@ -145,6 +166,9 @@ function installSection(): void {
     const dialog: Dialog = this.attrs.dialog;
     const Stream = flarum.reg.get('flarum-messages', 'forum/components/MessageStream');
     const groups = staffGroups(dialog);
+    // Da página (flarum/messages 2.1) ou da própria seção (2.0).
+    const state = this.attrs.state ?? this.messages;
+    const near = this.attrs.near ?? this.near;
 
     // Duas colunas, como o tópico: o stream na largura de leitura e, à
     // direita, a linha do tempo que acompanha a rolagem.
@@ -170,18 +194,18 @@ function installSection(): void {
             ) : null}
             {isSystemDialog(dialog) ? (
               <p className="CanelaDialogHero-notice">{t('system_user.conversation_note')}</p>
-            ) : this.recipientCannotReply() ? (
+            ) : recipientCannotReply(dialog) ? (
               <p className="CanelaDialogHero-notice">{app.translator.trans('flarum-messages.forum.dialog_section.cannot_reply_text')}</p>
             ) : null}
           </div>
         </div>
         <div className="CanelaDialog-columns">
           <div className="CanelaDialog-main">
-            <Stream dialog={dialog} state={this.messages} near={this.near} />
-            <DialogFooter dialog={dialog} state={this.messages} />
+            <Stream dialog={dialog} state={state} near={near} />
+            <DialogFooter dialog={dialog} state={state} />
           </div>
           <aside className="CanelaDialog-aside">
-            <DialogTimeline dialog={dialog} onreply={() => replyTo(dialog, this.messages?.canelaStream)} />
+            <DialogTimeline dialog={dialog} onreply={() => replyTo(dialog, state?.canelaStream)} />
           </aside>
         </div>
       </div>

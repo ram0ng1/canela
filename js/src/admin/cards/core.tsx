@@ -9,7 +9,7 @@
 import app from 'flarum/admin/app';
 import Link from 'flarum/common/components/Link';
 
-import { trans, getBool, when } from '../util';
+import { trans, getBool, getStr, when } from '../util';
 import { AdminNotice, AdminSubGroup, SubDivider } from '../components/AdminCard';
 import AdminToggle from '../components/AdminToggle';
 import AdminSelect from '../components/AdminSelect';
@@ -44,6 +44,18 @@ const number = (name: string, range: { min: number; max: number; fallback: numbe
 );
 
 const TAGS = ['flarum-tags'];
+
+/** As páginas iniciais que o tema oferece e, se for outra (de uma extensão), a escolhida. */
+const homePageOptions = (): Record<string, string> => {
+  const options: Record<string, string> = {
+    '/all': trans(`${KEY}.home_page_all`),
+    '/categories': trans(`${KEY}.home_page_categories`),
+    '/tags': trans(`${KEY}.home_page_tags`),
+  };
+  const current = getStr('default_route', '/all');
+
+  return current in options ? options : { ...options, [current]: current };
+};
 
 const CORE_CARDS: CardDef[] = [
   // ── Aparência ──────────────────────────────────────────────────────────────
@@ -402,19 +414,29 @@ const CORE_CARDS: CardDef[] = [
     group: 'list',
     icon: 'fas fa-table-cells-large',
     title: () => trans(`${KEY}.section_categories_page`),
-    keywords: 'categorias categories página page caixas boxes lista list layout tags',
+    keywords: 'categorias categories página page caixas boxes lista list layout tags inicial início home homepage logo',
     extensions: TAGS,
     body: () => (
-      <AdminSelect
-        settingKey="canela.categories_layout"
-        label={trans(`${KEY}.categories_layout_label`)}
-        help={trans(`${KEY}.categories_layout_help`)}
-        options={{
-          boxes: trans(`${KEY}.categories_layout_boxes`),
-          list: trans(`${KEY}.categories_layout_list`),
-        }}
-        default="boxes"
-      />
+      <>
+        <AdminSelect
+          settingKey="canela.categories_layout"
+          label={trans(`${KEY}.categories_layout_label`)}
+          help={trans(`${KEY}.categories_layout_help`)}
+          options={{
+            boxes: trans(`${KEY}.categories_layout_boxes`),
+            list: trans(`${KEY}.categories_layout_list`),
+          }}
+          default="boxes"
+        />
+        {/* A mesma configuração da "Página inicial" do Básico do Flarum. */}
+        <AdminSelect
+          settingKey="default_route"
+          label={trans(`${KEY}.home_page_label`)}
+          help={trans(`${KEY}.home_page_help`)}
+          options={homePageOptions()}
+          default="/all"
+        />
+      </>
     ),
   },
 

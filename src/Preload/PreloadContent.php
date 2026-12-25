@@ -106,8 +106,6 @@ final class PreloadContent
             // `GuidelinesPage` e `AboutExtraPage` (a mesma página de regras).
             'canela.guidelines', 'canela.faq' => [['/canela-guidelines', []]],
             'canela.about_page' => preg_match('/^(\d+)/', (string) ($params['page'] ?? ''), $match) ? [['/canela-about-pages/'.$match[1], []]] : [],
-            // `CategoriesPage` → `app.tagList.load([...])`.
-            'canela.categories' => $this->extensions->isEnabled('flarum-tags') ? [['/tags', ['include' => 'children,lastPostedDiscussion,parent']]] : [],
             'canela.users' => [$this->directoryRequest($params)],
             // Os emblemas (só os campos da grade, `LIST_FIELDS` do JS) e, para quem
             // está logado, quais a pessoa já ganhou (`loadOwnedBadgeIds()`).
