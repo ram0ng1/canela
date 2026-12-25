@@ -108,7 +108,8 @@ final class DialogActions
                 // convida e conseguiria responder (a não ser que quem convida
                 // possa escrever a quem não tem a permissão).
                 $canMessageAnyone = MessagingPermission::canMessageUsersWithoutPermission($actor);
-                $users = User::whereVisibleTo($actor)->whereIn('id', $candidates)->get()
+                // Os grupos vêm juntos: as permissões os leem para cada pessoa.
+                $users = User::whereVisibleTo($actor)->with('groups')->whereIn('id', $candidates)->get()
                     ->filter(fn (User $user) => $actor->can('message', $user)
                         && ($canMessageAnyone || MessagingPermission::canReply($user)));
 
