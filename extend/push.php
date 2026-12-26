@@ -35,7 +35,7 @@ return [
         ->default(Push::PWA, true)
         ->default(Push::ENABLED, true)
         ->serializeToForum('canelaPwa', Push::PWA, 'boolval')
-        ->serializeToForum('canelaPushKey', Push::ENABLED, static fn ($on) => $on ? resolve(Push::class)->keys()['publicKey'] : null),
+        ->serializeToForum('canelaPushKey', Push::ENABLED, static fn ($on) => $on ? resolve(Push::class)->publicKey() : null),
 
     (new Extend\Notification())
         ->driver('push', PushNotificationDriver::class),

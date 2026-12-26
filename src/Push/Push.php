@@ -14,7 +14,10 @@ declare(strict_types=1);
 namespace Ramon\Canela\Push;
 
 use Flarum\Settings\SettingsRepositoryInterface;
+use Illuminate\Contracts\Cache\Repository as Cache;
 use Minishlink\WebPush\VAPID;
+use Ramon\Canela\Support\Log;
+use Throwable;
 
 /**
  * As chaves e configurações do push e do PWA.
@@ -30,6 +33,8 @@ final class Push
     public const PUBLIC_KEY = 'canela.push_vapid_public';
     public const PRIVATE_KEY = 'canela.push_vapid_private';
 
+    private const FAILED = 'ramon-canela.push_keys_failed';
+
     /**
      * Os serviços de push dos navegadores (Chrome/Edge/Opera, Firefox,
      * Windows e Safari). O servidor faz um POST para o endpoint a cada
@@ -43,12 +48,36 @@ final class Push
 
     public function __construct(
         private readonly SettingsRepositoryInterface $settings,
+        private readonly Cache $cache,
     ) {
     }
 
     public function enabled(): bool
     {
         return (bool) $this->settings->get(self::ENABLED);
+    }
+
+    /**
+     * A chave que o navegador usa para assinar, ou null quando o servidor não
+     * consegue criá-la (o OpenSSL do PHP sem `openssl.cnf`, por exemplo). Ela
+     * vai nos dados do fórum, em toda página: a falha só pode esconder o push,
+     * e não derrubar o site. Fica anotada no log e espera uma hora para tentar
+     * de novo.
+     */
+    public function publicKey(): ?string
+    {
+        if ($this->cache->get(self::FAILED) !== null) {
+            return null;
+        }
+
+        try {
+            return $this->keys()['publicKey'];
+        } catch (Throwable $e) {
+            $this->cache->put(self::FAILED, true, 3600);
+            Log::warning('push: não foi possível criar as chaves VAPID ('.$e->getMessage().')');
+
+            return null;
+        }
     }
 
     /** @return array{publicKey: string, privateKey: string} */
