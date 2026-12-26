@@ -5,7 +5,7 @@
  * - "Início" leva ao destino escolhido no admin (a página inicial do fórum,
  *   as categorias ou um endereço). Quando Início e Tópicos dariam no mesmo
  *   lugar, fica só o Início. Sem a barra lateral, ele entra na navegação da
- *   página, a do core.
+ *   página (./pageNav).
  * - "Minhas mensagens" (flarum/messages) ganha a contagem de conversas não
  *   lidas e fica ativa também dentro de uma conversa; o link "Mensagens" que
  *   o flarum/messages põe na navegação some daqui, porque repetiria o mesmo.
@@ -15,7 +15,6 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import IndexPage from 'flarum/forum/components/IndexPage';
-import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import LinkButton from 'flarum/common/components/LinkButton';
 import type Discussion from 'flarum/common/models/Discussion';
 import type ItemList from 'flarum/common/utils/ItemList';
@@ -44,11 +43,11 @@ function onIndexWithoutFilter(): boolean {
 }
 
 /** O Início e "Todas as Discussões" levam à mesma lista. */
-function homeIsList(): boolean {
+export function homeIsList(): boolean {
   return homeTarget() === 'index' && homeRouteName() === 'index';
 }
 
-function homeLink(): Mithril.Children {
+export function homeLink(): Mithril.Children {
   const target = homeTarget();
 
   if (target === 'url') {
@@ -112,31 +111,7 @@ function tagsWithNews(): Set<string> {
   return ids;
 }
 
-/**
- * Sem a barra lateral do tema, a navegação é a do core, no alto da página: ela
- * ganha o "Início" (a não ser que ele repita "Todas as Discussões") e perde o
- * "Iniciar discussão" onde a barra da lista já tem o dela.
- */
-function installPageNav(): void {
-  extend(IndexSidebar.prototype, 'navItems', function (items: ItemList<Mithril.Children>) {
-    if (forumBool('canelaSidebarEnabled', true) || !forumBool('canelaSidebarHomeLink', true) || homeIsList()) return;
-
-    items.add('canelaHome', homeLink(), 110);
-  });
-
-  extend(IndexSidebar.prototype, 'items', function (items: ItemList<Mithril.Children>) {
-    // A barra da lista só mostra o botão a quem está logado.
-    if (forumBool('canelaSidebarEnabled', true) || !app.session.user || !items.has('newDiscussion')) return;
-
-    const categories = isTagsEnabled() && app.current.get('routeName') === categoriesRouteName();
-
-    if (categories || app.current.matches(IndexPage)) items.remove('newDiscussion');
-  });
-}
-
 export default function installSidebarHome(): void {
-  installPageNav();
-
   extend(CanelaSidebar.prototype, 'communityItems', function (items: ItemList<Mithril.Children>) {
     if (forumBool('canelaSidebarHomeLink', true)) {
       items.add('canelaHome', homeLink(), 110);

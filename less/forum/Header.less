@@ -36,7 +36,9 @@
   }
 
   .Canela--sidebarOpen .App-header > .container {
-    grid-template-columns: ~"calc(var(--cn-sidebar-width) - 11px) 1fr minmax(0, var(--cn-main-max)) 1fr auto";
+    // A coluna dos links do cabeçalho (lspace) tem o tamanho deles: com um
+    // mínimo de zero, eles passavam por baixo da busca.
+    grid-template-columns: ~"calc(var(--cn-sidebar-width) - 11px) minmax(max-content, 1fr) minmax(0, var(--cn-main-max)) 1fr auto";
   }
 
   @media (max-width: 1000px) {
@@ -438,6 +440,13 @@
     justify-self: stretch;
     max-width: none;
     min-width: 0;
+  }
+
+  // Ele toma o lugar dos links que as extensões põem ao lado do logo: os dois
+  // ficariam um por cima do outro. `visibility` guarda a largura da coluna, e
+  // os links voltam sem refazer a conta de quantos cabem.
+  .Canela .CanelaHeader--topic #header-primary {
+    visibility: hidden;
   }
 }
 

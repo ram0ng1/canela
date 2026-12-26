@@ -18,6 +18,7 @@ use Ramon\Canela\Theme\Loader\LoaderLess;
 use Ramon\Canela\Theme\Loader\LoaderPresets;
 use Ramon\Canela\Theme\Loader\SanitizeLoaderSetting;
 use Ramon\Canela\Theme\Logo\SvgLogoServiceProvider;
+use Ramon\Canela\Support\NavItems;
 use Ramon\Canela\Support\RouteConflictGuard;
 
 /*
@@ -190,6 +191,8 @@ $forumSettings = [
     'canela.sidebar_home' => ['canelaSidebarHome', 'index', null],
     'canela.sidebar_home_url' => ['canelaSidebarHomeUrl', '', null],
     'canela.sidebar_category_dots' => ['canelaSidebarCategoryDots', true, 'boolval'],
+    // Sem a barra lateral: a navegação do alto da página (gaps/pageNav), em JSON.
+    NavItems::SETTING => ['canelaTopnavItems', '', NavItems::parse(...)],
 
     // Entrar e cadastrar: páginas próprias (/login, /signup) ou os modais do core.
     'canela.auth_pages' => ['canelaAuthPages', true, 'boolval'],

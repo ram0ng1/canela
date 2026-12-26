@@ -7,6 +7,7 @@
  * opção do cartão nas menções mora no card Cartão de usuário (../cards/core),
  * e o "Voltar" da linha do tempo, no card Linha do tempo.
  */
+import app from 'flarum/admin/app';
 import { AdminNotice, AdminSubGroup, SubDivider } from '../components/AdminCard';
 import AdminToggle from '../components/AdminToggle';
 import AdminSelect from '../components/AdminSelect';
@@ -236,6 +237,21 @@ const cards: CardDef[] = [
         />
         {getStr('canela.sidebar_home') === 'url' && <AdminSubGroup>{text('sidebar_home_url', '/')}</AdminSubGroup>}
       </>
+    ),
+  },
+  {
+    id: 'page-nav',
+    group: 'navigation',
+    icon: 'fas fa-bars',
+    title: () => trans(`${KEY}.page_nav_label`),
+    description: help('page_nav'),
+    keywords: 'navegação navigation barra superior topo top bar menu links ordem order ícones icons sem barra lateral without sidebar',
+    lockedBy: () => (getBool('canela.sidebar_enabled') ? trans(`${KEY}.page_nav_locked`) : null),
+    // Os itens vêm das extensões, no fórum: o editor abre lá, com a lista real.
+    body: () => (
+      <a className="Button" href={`${app.forum.attribute('baseUrl')}/#canela-nav`} target="_blank" rel="noopener">
+        {trans(`${KEY}.page_nav_open`)}
+      </a>
     ),
   },
   {
