@@ -119,20 +119,40 @@ export function dialogHref(dialog: Dialog, near?: number): string {
   return helper ? helper(dialog, near) : app.route('messages');
 }
 
-/** O título do tópico de mensagem: o do composer ou o "Conversando com X". */
+/**
+ * O título do tópico de mensagem: o do composer ou o "Conversando com X".
+ *
+ * Numa conversa do tema com várias pessoas, o flarum/messages daria o nome de
+ * uma só, a primeira que o banco devolve (no PostgreSQL ela muda de uma visita
+ * para outra): o título é o grupo que recebe ou o nome de todos os outros.
+ */
 export function dialogTitle(dialog: Dialog): string {
-  return dialog.attribute<string | null>('canelaTitle') || dialog.title() || t('messages.untitled');
+  const title = dialog.attribute<string | null>('canelaTitle');
+
+  if (title) return title;
+
+  if (dialog.attribute<string>('type') === 'canela_group') {
+    const others = participants(dialog).filter((user) => user !== app.session.user);
+    const names = dialog.attribute('canelaGroupId') ? recipientGroups(dialog).map(groupLabel) : others.map((user) => user.displayName());
+
+    if (names.length) return names.join(', ');
+  }
+
+  return dialog.title() || t('messages.untitled');
 }
 
 export function isArchived(dialog: Dialog): boolean {
   return !!dialog.attribute<boolean>('canelaArchived');
 }
 
-/** Os participantes, sem os que sumiram do store (conta excluída). */
+/**
+ * Os participantes, sem os que sumiram do store (conta excluída). A ordem é a
+ * das contas: a consulta não pede nenhuma, e cada banco devolveria a sua.
+ */
 export function participants(dialog: Dialog): User[] {
   const users = dialog.users();
 
-  return (users ? users : []).filter((user): user is User => !!user);
+  return (users ? users : []).filter((user): user is User => !!user).sort((a, b) => Number(a.id()) - Number(b.id()));
 }
 
 /**
