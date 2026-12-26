@@ -799,6 +799,10 @@ ramon-canela:
         sidebar_custom_title_help: "リンクセクションの名前（既定：「リンク」）。"
         sidebar_custom_links_label: "カスタムセクションのリンク"
         sidebar_custom_links_help: "1 行に 1 つのリンク：ラベル | アドレス | アイコン（任意、Font Awesome）。/ で始まるアドレスはフォーラム内のものです。リンクがなければセクションは表示されません。"
+        page_nav_label: 'サイドバーなしのナビゲーション'
+        page_nav_help: 'サイドバーをオフにすると、リンクはページ上部に並びます。表示するリンク、順序、名前、アイコンを選び、独自のリンクも追加できます。フォーラム側のナビゲーション末尾の鉛筆からも同じエディターを開けます。'
+        page_nav_locked: 'サイドバーがオフのときに有効です。'
+        page_nav_open: 'ナビゲーションをカスタマイズ'
         inline_title_editor_help: "名前を変更できる人には、ディスカッションのタイトルの横に鉛筆が表示されます。タイトルが入力欄になり、タグボタンと保存・取り消しの ✓/✕ が付きます。"
         pwa_label: "インストール可能なアプリ（PWA）"
         pwa_help: 'フォーラムをスマートフォンやパソコンにアプリとしてインストールできます。名前・色・アイコンは外観の設定から取ります。ブラウザに「インストール」を表示させるには 512 px の PNG ファビコンを使ってください。'
@@ -2825,6 +2829,19 @@ ramon-canela:
     header:
       language: '言語：{name}'
       advanced_search: 詳細検索を開く
+    page_nav:
+      customize: 'ナビゲーションをカスタマイズ'
+      customize_help: '表示しない項目のチェックを外し、ハンドルをドラッグして順序を変えます。設定は全員に適用されます。'
+      tag_links: 'タグのショートカット'
+      add_link: 'リンクを追加'
+      new_link: '新しいリンク'
+      edit: '{item} を編集'
+      label: '名前'
+      href: 'アドレス'
+      icon: 'アイコン（Font Awesome）'
+      new_tab: '新しいタブで開く'
+      remove_link: 'リンクを削除'
+      invalid_link: 'リンクの名前と、https:// または /（このフォーラム内）で始まるアドレスを入力してください。'
     sidebar:
       label: サイドバー
       toggle: サイドバーの切り替え

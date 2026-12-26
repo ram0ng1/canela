@@ -319,6 +319,14 @@ function installStream(): void {
     if (last && last.getBoundingClientRect().bottom > window.innerHeight) last.scrollIntoView({ block: 'start' });
   });
 
+  // Quem rola é a página: a caixa do stream está sempre "no fim", e uma
+  // mensagem que chegava levava para ela quem lia as antigas.
+  override(STREAM as any, 'isAtBottom', function (this: any, original: () => boolean) {
+    if (!messagesOn()) return original();
+
+    return this.element.getBoundingClientRect().bottom <= window.innerHeight + 100;
+  });
+
   override(STREAM as any, 'scrollToStart', function (this: any, original: () => void) {
     if (!messagesOn()) return original();
 

@@ -5,6 +5,7 @@ import installIcons from './icons';
 import installPreload from './utils/preload';
 import installPrerender from './utils/prerender';
 import installShell from './shell/installShell';
+import { installHeaderRoom } from './shell/headerLinks';
 import installList from './list';
 import installUser from './user';
 import installTopic from './topic';
@@ -76,6 +77,9 @@ export const extend = [
   ...authExtend,
   ...assignExtend,
 ];
+
+// Antes das outras extensões (prioridade alta): ver shell/headerLinks.
+app.initializers.add('ramon-canela-header-links', installHeaderRoom, 1000);
 
 app.initializers.add('ramon-canela', () => {
   // Antes de qualquer chunk: as chaves das revisões no Windows (ver o arquivo).

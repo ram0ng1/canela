@@ -799,6 +799,10 @@ ramon-canela:
         sidebar_custom_title_help: "O nome da seção de links (padrão: \"Links\")."
         sidebar_custom_links_label: "Links da seção personalizada"
         sidebar_custom_links_help: "Um link por linha: Rótulo | endereço | ícone (opcional, do Font Awesome). Endereços que começam com / são do próprio fórum. Sem links, a seção não aparece."
+        page_nav_label: 'Navegação sem a barra lateral'
+        page_nav_help: 'Com a barra lateral desligada, os links ficam no alto da página. Escolha quais aparecem, a ordem, os nomes e os ícones, e acrescente os seus. O lápis no fim da navegação, no fórum, abre o mesmo editor.'
+        page_nav_locked: 'Vale com a barra lateral desligada.'
+        page_nav_open: 'Personalizar a navegação'
         inline_title_editor_help: "Quem pode renomear vê um lápis ao lado do título da discussão: o título vira um campo, com o botão de tags e ✓/✕ para salvar ou desistir."
         pwa_label: "App instalável (PWA)"
         pwa_help: 'O fórum pode ser instalado como app no celular e no computador, com o nome, a cor e o ícone da Aparência. Para o navegador oferecer "Instalar", use um favicon PNG de 512 px.'
@@ -2825,6 +2829,19 @@ ramon-canela:
     header:
       language: 'Idioma: {name}'
       advanced_search: Abrir pesquisa avançada
+    page_nav:
+      customize: 'Personalizar a navegação'
+      customize_help: 'Desmarque o que não deve aparecer e arraste pela alça para mudar a ordem. A escolha vale para todos.'
+      tag_links: 'Atalhos das tags'
+      add_link: 'Adicionar link'
+      new_link: 'Novo link'
+      edit: 'Editar {item}'
+      label: 'Nome'
+      href: 'Endereço'
+      icon: 'Ícone (Font Awesome)'
+      new_tab: 'Abrir em nova aba'
+      remove_link: 'Remover link'
+      invalid_link: 'Dê um nome ao link e um endereço que comece com https:// ou com / (do próprio fórum).'
     sidebar:
       label: Barra lateral
       toggle: Abrir ou fechar a barra lateral

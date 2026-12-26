@@ -20,6 +20,8 @@ export type Dialog = Model & {
   lastMessageAt(): Date | undefined;
   createdAt(): Date | undefined;
   users(): (User | undefined)[] | false;
+  /** Os grupos que recebem a conversa (flarum/messages 2.1). */
+  groups?(): (Group | undefined)[] | false;
   firstMessage(): DialogMessage | false | undefined;
   lastMessage(): DialogMessage | false | undefined;
   unreadCount(): number | undefined;
@@ -117,20 +119,40 @@ export function dialogHref(dialog: Dialog, near?: number): string {
   return helper ? helper(dialog, near) : app.route('messages');
 }
 
-/** O título do tópico de mensagem: o do composer ou o "Conversando com X". */
+/**
+ * O título do tópico de mensagem: o do composer ou o "Conversando com X".
+ *
+ * Numa conversa do tema com várias pessoas, o flarum/messages daria o nome de
+ * uma só, a primeira que o banco devolve (no PostgreSQL ela muda de uma visita
+ * para outra): o título é o grupo que recebe ou o nome de todos os outros.
+ */
 export function dialogTitle(dialog: Dialog): string {
-  return dialog.attribute<string | null>('canelaTitle') || dialog.title() || t('messages.untitled');
+  const title = dialog.attribute<string | null>('canelaTitle');
+
+  if (title) return title;
+
+  if (dialog.attribute<string>('type') === 'canela_group') {
+    const others = participants(dialog).filter((user) => user !== app.session.user);
+    const names = dialog.attribute('canelaGroupId') ? recipientGroups(dialog).map(groupLabel) : others.map((user) => user.displayName());
+
+    if (names.length) return names.join(', ');
+  }
+
+  return dialog.title() || t('messages.untitled');
 }
 
 export function isArchived(dialog: Dialog): boolean {
   return !!dialog.attribute<boolean>('canelaArchived');
 }
 
-/** Os participantes, sem os que sumiram do store (conta excluída). */
+/**
+ * Os participantes, sem os que sumiram do store (conta excluída). A ordem é a
+ * das contas: a consulta não pede nenhuma, e cada banco devolveria a sua.
+ */
 export function participants(dialog: Dialog): User[] {
   const users = dialog.users();
 
-  return (users ? users : []).filter((user): user is User => !!user);
+  return (users ? users : []).filter((user): user is User => !!user).sort((a, b) => Number(a.id()) - Number(b.id()));
 }
 
 /**
@@ -175,19 +197,27 @@ export function dialogViews(dialog: Dialog): number | null {
 }
 
 /**
- * Os grupos da equipe (administradores e moderadores) dos outros
- * participantes: o chip "👥 moderators" sob o título. No flarum/messages a
- * conversa é entre pessoas, então o chip diz de que equipe é quem está nela.
+ * Os grupos que recebem a conversa: o da caixa da equipe do tema ou os que o
+ * flarum/messages 2.1 deixa pôr como destinatários.
+ */
+export function recipientGroups(dialog: Dialog): Group[] {
+  const id = dialog.attribute<number | null>('canelaGroupId');
+  const group = id ? app.store.getById<Group>('groups', String(id)) : null;
+
+  if (group) return [group];
+
+  return (dialog.groups?.() || []).filter((item): item is Group => !!item);
+}
+
+/**
+ * O chip "👥 moderators" sob o título: os grupos que recebem a conversa ou,
+ * numa conversa só entre pessoas, a equipe (administradores e moderadores) de
+ * que fazem parte os outros participantes.
  */
 export function staffGroups(dialog: Dialog): Group[] {
-  const groupId = dialog.attribute<number | null>('canelaGroupId');
+  const recipients = recipientGroups(dialog);
 
-  // Mensagem da caixa de um grupo: o chip é o do grupo.
-  if (groupId) {
-    const group = app.store.getById<Group>('groups', String(groupId));
-
-    return group ? [group] : [];
-  }
+  if (recipients.length || dialog.attribute('canelaGroupId')) return recipients;
 
   const me = app.session.user;
   const seen = new Set<string>();

@@ -57,6 +57,9 @@ class MessagesSchemaTest extends TestCase
 
             MessagesSchema::install($schema);
             $db->table('settings')->updateOrInsert(['key' => MessagesSchema::MARKER], ['value' => MessagesSchema::VERSION]);
+            // A marca que o core põe ao ligar ou desligar uma extensão também ficou
+            // gravada: com ela, cada teste seguinte recompilaria todos os assets.
+            $db->table('settings')->where('key', 'like', 'assets_dirty.%')->delete();
         }
 
         parent::tearDown();

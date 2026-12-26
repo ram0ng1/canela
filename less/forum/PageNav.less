@@ -1,0 +1,261 @@
+// =====================================================================
+// A navegação da página sem a barra lateral (gaps/pageNav): coluna no
+// computador, fileira que rola de lado no tablet e no celular.
+// =====================================================================
+
+.CanelaPageNav-edit.Button {
+  padding-inline: 0;
+  color: var(--cn-primary-medium);
+  font-size: var(--cn-font-down-1);
+  opacity: 0.8;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--cn-primary);
+    opacity: 1;
+  }
+}
+
+.CanelaPageNav-headerLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media @phone, @tablet {
+  .Canela--noSidebar {
+    .Page-sidebar .IndexPage-nav.sideNav {
+      position: relative;
+      width: auto;
+      // O fim da fileira esmaece: sinal de que há mais para rolar. O respiro da
+      // direita deixa o último item inteiro quando se chega lá.
+      padding: 0 32px 0 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(~"100% - 32px"), transparent);
+      mask-image: linear-gradient(to right, #000 calc(~"100% - 32px"), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      // A máscara recorta também o que é "fixed" aqui dentro: com o menu de um
+      // link aberto, ela sai, senão o painel dele não aparece.
+      &:has([aria-expanded='true']) {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      // A linha do core atravessa a página, por fora do cartão.
+      &::after {
+        display: none;
+      }
+
+      > ul {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        width: max-content;
+        margin: 0;
+
+        &.affix {
+          position: static;
+        }
+
+        > li {
+          display: block;
+          flex: none;
+          margin: 0;
+        }
+      }
+    }
+
+    .IndexPage-nav .Dropdown--select {
+      position: static;
+      display: block;
+      width: auto;
+      .Dropdown--expanded();
+
+      .Dropdown-menu {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        overflow: visible;
+        max-height: none;
+
+        > li {
+          display: block;
+          margin: 0;
+
+          > a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            background: none;
+          }
+        }
+
+        > .Dropdown-separator {
+          display: none;
+        }
+      }
+    }
+
+    // O respiro entre as duas fileiras: a barra da lista estica o fundo dela
+    // para cima (a medida do respiro do cartão) e cobriria esta.
+    .Page-sidebar .IndexPage-nav.sideNav {
+      margin-bottom: var(--cn-card-padding, 16px);
+    }
+  }
+}
+
+@media @phone {
+  .Canela--noSidebar {
+    // No celular o core prende esse menu ao cabeçalho e o abre como uma folha
+    // no pé da tela: aqui ele é a própria fileira.
+    .IndexPage-nav .Dropdown--select.App-titleControl {
+      position: static !important;
+      margin: 0;
+      font-size: inherit;
+      text-align: left;
+
+      .Dropdown-menu {
+        visibility: visible;
+        padding: 0 !important;
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: none;
+
+        > li > a {
+          width: auto;
+          color: var(--cn-primary-high);
+          font-size: 1rem;
+
+          &.hasIcon {
+            padding-left: 0;
+          }
+
+          .Button-icon {
+            margin-left: 0;
+          }
+        }
+
+        > li.active > a {
+          &,
+          &:hover {
+            background: none !important;
+            color: var(--cn-accent) !important;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    // O botão grande da navegação do core: no celular a página tem o dela.
+    .IndexPage-nav .item-newDiscussion {
+      display: none;
+    }
+  }
+
+  // Os links do cabeçalho: na fileira e, com a barra lateral, no painel, onde
+  // têm a medida dos links dele (Sidebar.less).
+  .CanelaPageNav-headerLinks {
+    display: flex;
+    gap: 20px;
+  }
+
+  .CanelaPageNav-headerLinks,
+  .CanelaSidebar-section--headerLinks {
+    .HeaderNav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border: 0;
+      background: none;
+      color: var(--cn-primary-high);
+      font: inherit;
+      text-decoration: none;
+    }
+  }
+
+  .CanelaSidebar-section--headerLinks .HeaderNav-link {
+    width: 100%;
+    min-height: var(--cn-row-height);
+    padding: 0 4px;
+    box-sizing: border-box;
+
+    > .HeaderNav-icon {
+      flex: 0 0 24px;
+      width: 24px;
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// O editor da navegação (NavCustomizeModal).
+// ---------------------------------------------------------------------
+.CanelaNavCustomize {
+  .CanelaSidebarCustomize-row {
+    flex-wrap: wrap;
+  }
+
+  .CanelaSidebarCustomize-row > label {
+    flex: 1 1 0;
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .helpText,
+  .CanelaSidebarCustomize-list {
+    margin-bottom: var(--cn-space-2);
+  }
+}
+
+.CanelaNavCustomize-fields {
+  display: grid;
+  flex: 0 0 100%;
+  gap: var(--cn-space-2);
+  padding: var(--cn-space-1) var(--cn-space-1) var(--cn-space-3) 32px;
+  box-sizing: border-box;
+
+  > label {
+    padding: 0;
+  }
+
+  .CanelaNavCustomize-field {
+    display: block;
+    cursor: default;
+
+    > span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--cn-primary-medium);
+      font-size: var(--cn-font-down-1);
+    }
+  }
+}
+
+.CanelaNavCustomize-add.Button,
+.CanelaNavCustomize-remove.Button {
+  justify-self: start;
+  padding-inline: var(--cn-space-1);
+}
+
+.CanelaNavCustomize-add.Button {
+  margin-bottom: var(--cn-space-4);
+}
+
+.CanelaNavCustomize-remove.Button {
+  color: var(--cn-danger);
+}

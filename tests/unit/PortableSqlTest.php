@@ -9,6 +9,8 @@ use Flarum\Notification\NotificationSyncer;
 use Flarum\Post\CommentPost;
 use Flarum\Post\Event\Revised;
 use Flarum\User\User;
+use Illuminate\Cache\ArrayStore;
+use Illuminate\Cache\Repository;
 use Illuminate\Database\Connection;
 use Illuminate\Database\ConnectionResolver;
 use Illuminate\Database\DatabaseTransactionsManager;
@@ -29,9 +31,11 @@ use Ramon\Canela\Extras\Extras;
 use Ramon\Canela\Extras\History\PostRevision;
 use Ramon\Canela\Extras\History\RecordRevision;
 use Ramon\Canela\Messages\Api\UserFields;
+use Ramon\Canela\Messages\DialogMembers;
 use Ramon\Canela\Messages\MessagesSchema;
 use Ramon\Canela\Stats\TopicViewStats;
 use Ramon\Canela\Support\NullOrder;
+use Ramon\Canela\Support\SchemaCache;
 use Ramon\Canela\Tests\Support\ArraySettings;
 use Ramon\Canela\Tests\Support\TestDatabase;
 
@@ -173,7 +177,7 @@ final class PortableSqlTest extends TestCase
         try {
             $user = new User();
             $user->id = 5;
-            $fields = new UserFields($this->db);
+            $fields = new UserFields($this->db, new DialogMembers($this->db, new SchemaCache($this->db, new Repository(new ArrayStore()))));
 
             self::assertSame(['new' => 1, 'unread' => 1, 'group' => 1], (fn () => $this->count($user))->call($fields));
         } finally {

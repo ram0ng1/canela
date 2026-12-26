@@ -14,6 +14,7 @@ import SidebarSection from './SidebarSection';
 import DraftsMenu, { showDraftsMenu } from '../features/composer/drafts/DraftsMenu';
 import { FooterColorMode, FooterPaletteSelector } from '../shell/colorMode';
 import LocaleSwitcher from '../shell/LocaleSwitcher';
+import { phoneHeaderLinks } from '../shell/headerLinks';
 import { getCommunityMore, getCommunityOrder, getSidebarPicks, type SidebarSectionName } from '../utils/sidebarPrefs';
 import { forumBool, forumInt, isExtensionEnabled, t } from '../utils/settings';
 import {
@@ -60,6 +61,11 @@ export default class CanelaSidebar extends IndexSidebar {
     if (app.session.user && forumBool('canelaSidebarNewTopic', true)) items.add('newTopic', this.newTopicButton(), 100);
 
     items.add('community', <SidebarSection name="community">{listItems(this.communitySection().toArray())}</SidebarSection>, 90);
+
+    // No celular, os links que as extensões põem no cabeçalho vêm para o painel.
+    const headerLinks = phoneHeaderLinks();
+
+    if (headerLinks.length) items.add('headerLinks', <SidebarSection name="headerLinks">{headerLinks}</SidebarSection>, 85);
 
     if (isTagsEnabled() && forumBool('canelaSidebarCategories', true)) {
       const categories = this.categoryItems();
