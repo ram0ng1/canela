@@ -22,6 +22,7 @@ import type Mithril from 'mithril';
 
 import CanelaSidebar from '../../components/CanelaSidebar';
 import installComposerActions from './composerActions';
+import { watchComposeLinks } from './composeLink';
 import { beforeChunk, once } from '../../utils/chunkGate';
 import { t } from '../../utils/settings';
 import { hasProfileRoute, messagesOn, myMessagesHref, totalUnread } from './util';
@@ -129,4 +130,5 @@ export default function installMessages(): void {
   installMessageButton();
   installComposerActions();
   installUiLoader();
+  watchComposeLinks();
 }

@@ -34,6 +34,7 @@ import { bookmarks, warmBookmarks, warmDialogs, warmFlags } from './warm';
 import { isExtensionEnabled } from '../utils/settings';
 import { umText } from './text';
 import { messageStaff } from '../features/messages/util';
+import { refreshCounts } from '../features/messages/BoxListState';
 import { chatReviewOn } from '../thirdparty/ramonChat/features/flags';
 import { messagePath } from '../thirdparty/ramonChat/features/permalink';
 import { loadChatReports, type ChatReport } from '../thirdparty/ramonChat/features/reviewData';
@@ -322,7 +323,9 @@ export class MessagesPanel extends Component {
       PanelBottom({
         showAllHref: app.route('messages'),
         showAllTitle: umText('view_all_messages'),
-        dismiss: unread && typeof state.markAllAsRead === 'function' ? () => state.markAllAsRead() : null,
+        // A conta das caixas do tema vem do servidor: sem pedi-la de novo, o
+        // número na barra lateral ficava até recarregar a página.
+        dismiss: unread && typeof state.markAllAsRead === 'function' ? () => Promise.resolve(state.markAllAsRead()).then(refreshCounts) : null,
         dismissTitle: umText('dismiss_messages_tooltip'),
       }),
     ];

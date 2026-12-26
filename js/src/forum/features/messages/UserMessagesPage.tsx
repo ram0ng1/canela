@@ -14,6 +14,7 @@ import type User from 'flarum/common/models/User';
 import type Mithril from 'mithril';
 
 import BoxListState, { refreshCounts } from './BoxListState';
+import { openWatchedComposeLink } from './composeLink';
 import MessagesList from './MessagesList';
 import MessagesNav from './MessagesNav';
 import { t } from '../../utils/settings';
@@ -26,6 +27,7 @@ export default class UserMessagesPage<Attrs extends IUserPageAttrs = IUserPageAt
     super.oninit(vnode);
 
     this.loadUser(m.route.param('username'));
+    openWatchedComposeLink();
   }
 
   show(user: User): void {

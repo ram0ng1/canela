@@ -20,6 +20,8 @@ export type Dialog = Model & {
   lastMessageAt(): Date | undefined;
   createdAt(): Date | undefined;
   users(): (User | undefined)[] | false;
+  /** Os grupos que recebem a conversa (flarum/messages 2.1). */
+  groups?(): (Group | undefined)[] | false;
   firstMessage(): DialogMessage | false | undefined;
   lastMessage(): DialogMessage | false | undefined;
   unreadCount(): number | undefined;
@@ -175,19 +177,27 @@ export function dialogViews(dialog: Dialog): number | null {
 }
 
 /**
- * Os grupos da equipe (administradores e moderadores) dos outros
- * participantes: o chip "👥 moderators" sob o título. No flarum/messages a
- * conversa é entre pessoas, então o chip diz de que equipe é quem está nela.
+ * Os grupos que recebem a conversa: o da caixa da equipe do tema ou os que o
+ * flarum/messages 2.1 deixa pôr como destinatários.
+ */
+export function recipientGroups(dialog: Dialog): Group[] {
+  const id = dialog.attribute<number | null>('canelaGroupId');
+  const group = id ? app.store.getById<Group>('groups', String(id)) : null;
+
+  if (group) return [group];
+
+  return (dialog.groups?.() || []).filter((item): item is Group => !!item);
+}
+
+/**
+ * O chip "👥 moderators" sob o título: os grupos que recebem a conversa ou,
+ * numa conversa só entre pessoas, a equipe (administradores e moderadores) de
+ * que fazem parte os outros participantes.
  */
 export function staffGroups(dialog: Dialog): Group[] {
-  const groupId = dialog.attribute<number | null>('canelaGroupId');
+  const recipients = recipientGroups(dialog);
 
-  // Mensagem da caixa de um grupo: o chip é o do grupo.
-  if (groupId) {
-    const group = app.store.getById<Group>('groups', String(groupId));
-
-    return group ? [group] : [];
-  }
+  if (recipients.length || dialog.attribute('canelaGroupId')) return recipients;
 
   const me = app.session.user;
   const seen = new Set<string>();

@@ -266,6 +266,23 @@ class DialogFieldsTest extends TestCase
     }
 
     /**
+     * A conta de quem escreveu foi apagada: as mensagens ficam sem autor, e a
+     * conversa continua na caixa de quem as recebeu.
+     */
+    #[Test]
+    public function conversa_de_conta_apagada_continua_na_caixa_de_entrada(): void
+    {
+        $this->app();
+        $this->assertSame([10], $this->box(3, 'inbox'));
+
+        $this->database()->table('dialog_messages')->where('user_id', 2)->update(['user_id' => null]);
+        $this->database()->table('dialog_user')->where('user_id', 2)->delete();
+
+        $this->assertSame([10], $this->box(3, 'inbox'));
+        $this->assertSame([10], $this->box(3, 'sent'));
+    }
+
+    /**
      * As contagens de mensagens do perfil só aparecem para a própria pessoa.
      */
     #[Test]

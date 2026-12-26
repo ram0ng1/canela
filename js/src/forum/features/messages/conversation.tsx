@@ -30,7 +30,7 @@ import { shortDate } from '../../utils/dates';
 import humanTime from 'flarum/common/helpers/humanTime';
 import { t } from '../../utils/settings';
 import { bellIcon } from '../../utils/bells';
-import { boxesOn, dialogViews, groupLabel, messageCount, messageGroup, participants, staffGroups, type Dialog } from './util';
+import { boxesOn, dialogViews, groupLabel, messageCount, messageGroup, participants, recipientGroups, type Dialog } from './util';
 
 // ---------------------------------------------------------------------
 // Mapa
@@ -40,7 +40,7 @@ export function DialogMap(dialog: Dialog): Mithril.Children {
   const users = participants(dialog);
   const me = app.session.user;
   const views = dialogViews(dialog);
-  const groups = staffGroups(dialog).filter(() => !!dialog.attribute('canelaGroupId'));
+  const groups = recipientGroups(dialog);
 
   return (
     <section className="CanelaTopicMap CanelaTopicMap--op CanelaDialogMap" aria-label={t('messages.topic.map_label')}>

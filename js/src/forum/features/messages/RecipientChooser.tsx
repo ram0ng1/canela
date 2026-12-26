@@ -8,9 +8,8 @@
  * linhas vêm da busca de usuários da API, que é assíncrona — o SelectKit pede
  * as linhas a cada desenho, e a resposta chega com um redraw.
  *
- * O flarum/messages só conversa a dois (`users` aceita um destinatário), então
- * escolher outra pessoa troca a escolhida. E não há grupos: as conversas dele
- * são só entre pessoas.
+ * No flarum/messages 2.1 os grupos que o admin liberou também são
+ * destinatários (`groups`); no 2.0 as conversas são só entre pessoas.
  */
 import app from 'flarum/forum/app';
 import Component, { type ComponentAttrs } from 'flarum/common/Component';
@@ -35,6 +34,8 @@ export interface RecipientChooserAttrs extends ComponentAttrs {
    * escolhido: "mensagem à equipe" cai na caixa do grupo.
    */
   group?: { (): number | null; (value: number | null): unknown };
+  /** Os grupos escolhidos como destinatários (só no flarum/messages 2.1). */
+  groups?: { (): Group[]; (value: Group[]): unknown };
   /** Escolher o grupo põe alguém da equipe como destinatário (o composer precisa de um). */
   groupContact?: boolean;
   /** O texto do cabeçalho vazio ("Adicionar usuários(as) ou grupos", "Selecionar…"). */
@@ -67,15 +68,19 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
     const contact = group && this.attrs.groupContact ? this.contact : null;
     const selected = this.attrs.recipients().filter((user: User) => user !== contact);
     const placeholder = this.attrs.placeholder || t('messages.composer.users_placeholder');
-    const hasSelection = selected.length > 0 || !!group;
+    // O grupo da equipe e os do flarum/messages, cada um com o seu "tirar".
+    const chips: [Group, () => void][] = (this.attrs.groups?.() || []).map((item) => [item, () => this.removeNativeGroup(item)]);
 
-    const groupChip = (inHeader: boolean) =>
-      group ? (
-        <span className={inHeader ? 'CanelaRecipients-headerUser CanelaRecipients-headerGroup' : 'CanelaRecipients-chipLabel'}>
-          <Icon name="fas fa-user-group" />
-          <span>{groupLabel(group)}</span>
-        </span>
-      ) : null;
+    if (group) chips.unshift([group, () => this.removeGroup()]);
+
+    const hasSelection = selected.length > 0 || chips.length > 0;
+
+    const groupChip = (item: Group, inHeader: boolean) => (
+      <span className={inHeader ? 'CanelaRecipients-headerUser CanelaRecipients-headerGroup' : 'CanelaRecipients-chipLabel'}>
+        <Icon name="fas fa-user-group" />
+        <span>{groupLabel(item)}</span>
+      </span>
+    );
 
     return (
       <SelectKit
@@ -93,8 +98,8 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
         header={
           hasSelection ? (
             <span className="CanelaComposerFields-value CanelaRecipients-value">
-              {groupChip(true)}
-              {selected.length === 1 && !group ? (
+              {chips.map(([item]) => groupChip(item, true))}
+              {selected.length === 1 && !chips.length ? (
                 <span className="CanelaRecipients-headerUser">
                   <Avatar user={selected[0]} title="" />
                   <span>{selected[0].username()}</span>
@@ -110,18 +115,18 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
         before={
           hasSelection ? (
             <div className="CanelaSelectKit-selected">
-              {group ? (
+              {chips.map(([item, remove]) => (
                 <button
                   type="button"
                   className="CanelaSelectKit-chip CanelaRecipients-chip"
-                  title={t('messages.composer.remove_recipient', { username: groupLabel(group) })}
+                  title={t('messages.composer.remove_recipient', { username: groupLabel(item) })}
                   onmousedown={(e: MouseEvent) => e.preventDefault()}
-                  onclick={() => this.removeGroup()}
+                  onclick={remove}
                 >
                   <Icon name="fas fa-xmark" />
-                  {groupChip(false)}
+                  {groupChip(item, false)}
                 </button>
-              ) : null}
+              ))}
               {selected.map((user) => (
                 <button
                   type="button"
@@ -167,17 +172,30 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
     const group = messageGroupModel();
     const needle = filter.trim().toLowerCase();
 
-    if (this.attrs.group && group && needle && !this.attrs.group() && this.groupMatches(group, needle)) {
-      rows.push({
-        key: 'group',
-        title: groupLabel(group),
-        content: (
-          <span className="CanelaRecipients-row CanelaRecipients-row--group">
-            <Icon name="fas fa-user-group" />
-            <span className="CanelaRecipients-identifier">{groupLabel(group)}</span>
-          </span>
-        ),
-      });
+    const groupRow = (key: string, item: Group): SelectKitRow => ({
+      key,
+      title: groupLabel(item),
+      content: (
+        <span className="CanelaRecipients-row CanelaRecipients-row--group">
+          <Icon name="fas fa-user-group" />
+          <span className="CanelaRecipients-identifier">{groupLabel(item)}</span>
+        </span>
+      ),
+    });
+
+    const staffOffered = !!this.attrs.group && !!group && !!needle && !this.attrs.group() && this.groupMatches(group, needle, true);
+
+    if (staffOffered) rows.push(groupRow('group', group!));
+
+    // Os grupos que o flarum/messages 2.1 deixa esta pessoa escrever.
+    if (this.attrs.groups && needle) {
+      const chosen = this.attrs.groups();
+
+      app.store
+        .all<Group>('groups')
+        .filter((item) => item.attribute('canMessage') === true && !chosen.includes(item) && !(staffOffered && item === group))
+        .filter((item) => this.groupMatches(item, needle))
+        .forEach((item) => rows.push(groupRow(`group:${item.id()}`, item)));
     }
 
     return rows.concat(
@@ -204,10 +222,11 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
     );
   }
 
-  groupMatches(group: Group, needle: string): boolean {
-    const names = [group.namePlural(), group.nameSingular(), t('messages.composer.staff_keyword')].map((name) => String(name || '').toLowerCase());
-
-    return names.some((name) => name.includes(needle) || needle.includes(name));
+  /** A caixa da equipe (`staff`) também atende pela palavra "equipe". */
+  groupMatches(group: Group, needle: string, staff = false): boolean {
+    return [group.namePlural(), group.nameSingular(), staff ? t('messages.composer.staff_keyword') : '']
+      .map((name) => String(name || '').toLowerCase())
+      .some((name) => name !== '' && (name.includes(needle) || needle.includes(name)));
   }
 
   /** Escolher o grupo: guarda o id e, no composer, põe o contato da equipe. */
@@ -244,9 +263,18 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
     this.contact = null;
   }
 
-  /** Quem não pode ser escolhido, e por quê: não conseguiria responder. */
+  removeNativeGroup(group: Group): void {
+    this.attrs.groups?.(this.attrs.groups().filter((item: Group) => item !== group));
+  }
+
+  /** Quem não pode ser escolhido, e por quê: não aceita conversa nova ou não conseguiria responder. */
   unavailable(user: User): string | null {
     const me = app.session.user;
+
+    // Preferência do flarum/messages 2.1.
+    if (user.attribute('refusesNewMessages')) {
+      return app.translator.trans('flarum-messages.forum.recipient_selection_modal.refuses_new_messages_text', {}, true) as string;
+    }
 
     if (me?.attribute('canMessageUsersWithoutPermission') || user.attribute('canSendAnyMessage') !== false) return null;
 
@@ -287,6 +315,16 @@ export default class RecipientChooser extends Component<RecipientChooserAttrs> {
 
   choose(key: string): void {
     if (key === 'group') return this.chooseGroup();
+
+    if (key.startsWith('group:') && this.attrs.groups) {
+      const picked = app.store.getById<Group>('groups', key.slice(6));
+
+      if (picked) this.attrs.groups([...this.attrs.groups(), picked]);
+      this.query = '';
+      this.results = [];
+
+      return;
+    }
 
     // Uma pessoa no lugar do grupo (o composer tem um destinatário só).
     if (this.attrs.groupContact && this.attrs.group?.() && this.attrs.max <= 1) this.attrs.group(null);

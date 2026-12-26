@@ -108,7 +108,8 @@ final class StaffGroups
     public function convert(Dialog $dialog, int $groupId, array $personal): void
     {
         $this->db->table(MessagesSchema::DIALOG_TABLE)->where('id', $dialog->id)->update([
-            'type' => MessagesSchema::GROUP_TYPE,
+            // A conversa em grupo do flarum/messages 2.1 continua sendo uma.
+            'type' => $dialog->type === 'direct' ? MessagesSchema::GROUP_TYPE : $dialog->type,
             MessagesSchema::GROUP_COLUMN => $groupId,
         ]);
 

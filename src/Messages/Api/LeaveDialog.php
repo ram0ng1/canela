@@ -17,13 +17,13 @@ use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Messages\Dialog;
 use Flarum\Messages\Notification\MessageReceivedBlueprint;
-use Flarum\Messages\UserDialogState;
 use Flarum\User\Exception\PermissionDeniedException;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Ramon\Canela\Messages\DialogEvents;
+use Ramon\Canela\Messages\DialogMembers;
 use Ramon\Canela\Messages\MessagesSchema;
 use Ramon\Canela\Messages\Reactions\MessageReactedBlueprint;
 use Ramon\Canela\Messages\StaffGroups;
@@ -33,7 +33,8 @@ use Ramon\Canela\Messages\StaffGroups;
  * no mapa de participantes ("Tem certeza de que quer sair desta
  * mensagem?").
  *
- * Sair é tirar a própria linha da `dialog_user`: a conversa deixa de ser
+ * Sair é tirar a própria linha da `dialog_user` (ou marcá-la, na conversa
+ * endereçada a um grupo: ver DialogMembers): a conversa deixa de ser
  * visível para quem saiu e continua para os outros. O flarum/messages já
  * trata o resto — quem ficou não consegue mais responder ("não há mais
  * ninguém nesta conversa"), e uma mensagem nova entre os dois abre outra
@@ -73,16 +74,13 @@ final class LeaveDialog
                 $db = resolve(ConnectionInterface::class);
 
                 $deleted = $db->transaction(static function () use ($db, $dialog, $userId): ?bool {
-                    $removed = UserDialogState::query()
-                        ->where('dialog_id', $dialog->id)
-                        ->where('user_id', $userId)
-                        ->delete();
+                    $members = resolve(DialogMembers::class);
 
-                    if (! $removed) {
+                    if (! $members->remove($dialog, $userId)) {
                         return null;
                     }
 
-                    if ($db->table(MessagesSchema::STATE_TABLE)->where('dialog_id', $dialog->id)->exists()) {
+                    if (! $members->isEmpty($dialog)) {
                         return false;
                     }
 
