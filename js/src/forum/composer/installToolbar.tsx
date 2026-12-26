@@ -16,8 +16,11 @@
  *
  * Tudo entra no primeiro editor, depois das extensões: o flarum/markdown monta
  * a barra por `override`, e um `extend` registrado antes seria descartado.
- * Vale para qualquer TextEditor com composer (o de mensagens também).
+ * Vale para o composer do fórum (o das mensagens também é ele). Um editor que
+ * outra extensão põe dentro da página dela fica com a barra de fábrica: o
+ * alternador e o ⊕ agem no composer do fórum, e o visual deles é o do composer.
  */
+import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import Component from 'flarum/common/Component';
 import TextEditor from 'flarum/common/components/TextEditor';
@@ -321,7 +324,7 @@ export default function installToolbar() {
 
     // 1) Rodapé: o upload sai dos controles para entrar na barra.
     extend(TextEditor.prototype, 'controlItems', function (this: any, items: ItemList<Mithril.Children>) {
-      if (!editorComposer(this)) return;
+      if (editorComposer(this) !== app.composer) return;
 
       this.canelaMore = [] as Array<MoreAction & { key: string }>;
       this.canelaUploads = UPLOAD_KEYS.filter((key) => items.has(key)).map((key) => ({ key, vnode: items.get(key) }));
@@ -331,7 +334,7 @@ export default function installToolbar() {
 
     // 2) Botões do markdown: ordem do tema, letras, extras para o ⊕.
     extend(TextEditor.prototype as any, 'markdownToolbarItems', function (this: any, items: ItemList<any>) {
-      if (!editorComposer(this)) return;
+      if (editorComposer(this) !== app.composer) return;
 
       Object.entries(ORDER).forEach(([key, priority]) => {
         if (items.has(key)) items.setPriority(key, priority);
@@ -374,7 +377,7 @@ export default function installToolbar() {
 
     // 3) A barra inteira: alternador, menção para o ⊕, o ⊕ e o "›".
     extend(TextEditor.prototype, 'toolbarItems', function (this: any, items: ItemList<Mithril.Children>) {
-      if (!editorComposer(this)) return;
+      if (editorComposer(this) !== app.composer) return;
 
       // Sem o flarum/markdown, o upload fica na barra mesmo assim.
       if (!this.canelaUploadsPlaced)
