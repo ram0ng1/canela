@@ -15,8 +15,12 @@ namespace Ramon\Canela\Messages\Api;
 
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
+use Flarum\Messages\Dialog;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Query\JoinClause;
+use Ramon\Canela\Messages\DialogMembers;
 use Ramon\Canela\Messages\MessagesSchema;
 
 /**
@@ -42,6 +46,7 @@ final class UserFields
 
     public function __construct(
         private readonly ConnectionInterface $db,
+        private readonly DialogMembers $members,
     ) {
     }
 
@@ -71,22 +76,19 @@ final class UserFields
     /** @return array{new: int, unread: int, group: int} */
     private function count(User $user): array
     {
-        $query = $this->db->table(MessagesSchema::STATE_TABLE.' as canela_count_state')
-            ->join(MessagesSchema::DIALOG_TABLE.' as canela_count_dialogs', 'canela_count_dialogs.id', '=', 'canela_count_state.dialog_id')
-            ->where('canela_count_state.user_id', $user->id)
-            ->whereNotNull('canela_count_dialogs.last_message_id')
-            ->whereColumn('canela_count_state.last_read_message_id', '<', 'canela_count_dialogs.last_message_id');
+        $query = $this->members->hasRecipientGroups() ? $this->visibleDialogs($user) : $this->ownDialogs($user);
 
         if (MessagesSchema::hasArchive($this->db)) {
             $query->whereNull('canela_count_state.'.MessagesSchema::ARCHIVED_COLUMN);
         }
 
-        // Pela gramática, para a coluna levar o prefixo das tabelas.
-        $read = $this->db->getQueryGrammar()->wrap('canela_count_state.last_read_message_id');
+        // Pela gramática, para a coluna levar o prefixo das tabelas. Sem linha
+        // na conversa (só no 2.1), nada foi lido e ela não é da equipe.
+        $read = 'COALESCE('.$this->db->getQueryGrammar()->wrap('canela_count_state.last_read_message_id').', 0)';
 
         // Com as caixas de grupo, o que vejo pela equipe conta à parte.
         if (MessagesSchema::hasGroups($this->db)) {
-            $via = $this->db->getQueryGrammar()->wrap('canela_count_state.'.MessagesSchema::VIA_GROUP_COLUMN);
+            $via = 'COALESCE('.$this->db->getQueryGrammar()->wrap('canela_count_state.'.MessagesSchema::VIA_GROUP_COLUMN).', FALSE)';
             // TRUE/FALSE, não 1/0: a coluna é boolean, e o PostgreSQL não
             // compara boolean com inteiro (MySQL, MariaDB e SQLite aceitam os dois).
             $query->selectRaw("SUM(CASE WHEN $read = 0 AND $via = FALSE THEN 1 ELSE 0 END) AS new_count")
@@ -105,5 +107,34 @@ final class UserFields
             'unread' => (int) ($row->unread_count ?? 0),
             'group' => (int) ($row->group_count ?? 0),
         ];
+    }
+
+    /**
+     * As conversas com não lidas no flarum/messages 2.0: participar é ter a
+     * linha, então a conta sai só dela.
+     */
+    private function ownDialogs(User $user): Builder
+    {
+        return $this->db->table(MessagesSchema::STATE_TABLE.' as canela_count_state')
+            ->join(MessagesSchema::DIALOG_TABLE.' as canela_count_dialogs', 'canela_count_dialogs.id', '=', 'canela_count_state.dialog_id')
+            ->where('canela_count_state.user_id', $user->id)
+            ->whereNotNull('canela_count_dialogs.last_message_id')
+            ->whereColumn('canela_count_state.last_read_message_id', '<', 'canela_count_dialogs.last_message_id');
+    }
+
+    /**
+     * No 2.1: as que a pessoa vê (também pelo grupo, e sem as que ela deixou),
+     * com a linha dela quando houver.
+     */
+    private function visibleDialogs(User $user): Builder
+    {
+        $dialogs = Dialog::whereVisibleTo($user)
+            ->leftJoin(MessagesSchema::STATE_TABLE.' as canela_count_state', static fn (JoinClause $join) => $join
+                ->on('canela_count_state.dialog_id', '=', 'dialogs.id')
+                ->where('canela_count_state.user_id', $user->id));
+
+        $this->members->wherePending($dialogs, $user);
+
+        return $dialogs->toBase();
     }
 }

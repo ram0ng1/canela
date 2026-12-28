@@ -53,6 +53,16 @@ class NotificationsTest extends TestCase
         ]);
     }
 
+    /**
+     * O core reserva cada aviso com uma gravação por canal (alerta, push).
+     * Aqui saem três avisos na mesma edição, os dois emblemas de quem editou
+     * e o do link: um número pequeno, que não cresce com os dados.
+     */
+    protected function allowedRepeatedQueries(): array
+    {
+        return ['notification_scope_claims'];
+    }
+
     private function edit(int $postId, int $actor, string $content): ResponseInterface
     {
         return $this->send($this->request('PATCH', "/api/posts/$postId", [

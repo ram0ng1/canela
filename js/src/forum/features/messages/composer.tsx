@@ -35,8 +35,13 @@ import FieldError from '../../components/FieldError';
 
 const COMPOSER = 'ext:flarum/messages/forum/components/MessageComposer';
 
-/** O máximo de destinatários por mensagem (o backend confere). */
+/** O máximo de destinatários por mensagem no flarum/messages 2.0 (o backend confere). */
 const MAX_RECIPIENTS = 30;
+
+/** O limite do admin no flarum/messages 2.1, que já envia a várias pessoas; no 2.0, `null`. */
+function nativeMaxRecipients(): number | null {
+  return app.forum.attribute<number | undefined>('messagesMaxRecipients') ?? null;
+}
 
 /** Os ícones das ações (envelope e compartilhar). */
 const ICON_NEW = 'far fa-envelope';
@@ -59,6 +64,11 @@ function bodyPlaceholder(): string {
       : 'body_placeholder';
 
   return t(`composer.shell.${key}`);
+}
+
+/** Há a quem enviar: pessoas ou, no flarum/messages 2.1, grupos. */
+function hasRecipients(composer: any): boolean {
+  return composer.recipients().length > 0 || !!composer.recipientGroups?.().length;
 }
 
 interface MessageActionAttrs extends ComponentAttrs {
@@ -181,7 +191,8 @@ export default function installComposer(): void {
       <div className="CanelaComposerFields CanelaMessageFields">
         <RecipientChooser
           recipients={this.recipients}
-          max={boxesOn() ? MAX_RECIPIENTS : 1}
+          max={nativeMaxRecipients() ?? (boxesOn() ? MAX_RECIPIENTS : 1)}
+          groups={this.recipientGroups}
           group={messageGroup() ? fields.canelaGroup : undefined}
           groupContact
         />
@@ -189,7 +200,7 @@ export default function installComposer(): void {
         <div className="CanelaComposerFields-cell CanelaMessageFields-rest">
           <FieldError
             id="CanelaRecipients-error"
-            message={fields.canelaRecipientsError && !this.recipients().length ? t('messages.composer.recipients_missing') : null}
+            message={fields.canelaRecipientsError && !hasRecipients(this) ? t('messages.composer.recipients_missing') : null}
           />
         </div>
       </div>,
@@ -225,11 +236,11 @@ export default function installComposer(): void {
   extend(COMPOSER as any, 'data', function (this: any, data: Record<string, any>) {
     if (!messagesOn() || this.attrs.replyingTo || !boxesOn() || !data) return;
 
-    // A API aceita um destinatário em `users`; os outros vão em `canelaUsers`
-    // e o tema abre uma conversa nova com todos.
+    // No flarum/messages 2.0 a API aceita um destinatário em `users`; os outros
+    // vão em `canelaUsers` e o tema abre uma conversa nova com todos.
     const recipients: User[] = this.recipients();
 
-    if (recipients.length > 1) {
+    if (recipients.length > 1 && nativeMaxRecipients() === null) {
       data.users = [{ id: recipients[0].id() }];
       data.canelaUsers = recipients.slice(1).map((user) => Number(user.id()));
     }
@@ -245,7 +256,7 @@ export default function installComposer(): void {
 
   // Mensagem sem destinatário não sai: o aviso aparece ao lado do campo.
   override(COMPOSER as any, 'onsubmit', function (this: any, original: () => void) {
-    if (messagesOn() && !this.attrs.replyingTo && !this.recipients().length) {
+    if (messagesOn() && !this.attrs.replyingTo && !hasRecipients(this)) {
       // O aviso aparece ao lado do campo (headerItems), não num alerta.
       this.composer.fields.canelaRecipientsError = true;
       document.querySelector<HTMLInputElement>('.Composer .CanelaRecipients-input')?.focus();

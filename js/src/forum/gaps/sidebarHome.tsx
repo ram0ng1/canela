@@ -2,10 +2,10 @@
  * A seção do topo da barra lateral para quem está logado: "⌂ Início",
  * "Tópicos •", "Minhas postagens", "Minhas mensagens (N)" e "Mais".
  *
- * - "Início" leva à página inicial escolhida no admin (a lista, as
- *   categorias ou um endereço). Quando Início e Tópicos dariam no mesmo
- *   lugar, "Tópicos" passa a ser a lista de Recentes explícita
- *   (/?sort=latest), para os dois nunca ficarem ativos juntos.
+ * - "Início" leva ao destino escolhido no admin (a página inicial do fórum,
+ *   as categorias ou um endereço). Quando Início e Tópicos dariam no mesmo
+ *   lugar, fica só o Início. Sem a barra lateral, ele entra na navegação da
+ *   página (./pageNav).
  * - "Minhas mensagens" (flarum/messages) ganha a contagem de conversas não
  *   lidas e fica ativa também dentro de uma conversa; o link "Mensagens" que
  *   o flarum/messages põe na navegação some daqui, porque repetiria o mesmo.
@@ -23,6 +23,7 @@ import type Mithril from 'mithril';
 import CanelaSidebar from '../components/CanelaSidebar';
 import { forumString } from './settings';
 import { forumBool, isExtensionEnabled, t } from '../utils/settings';
+import { homeRouteName } from '../utils/home';
 import { categoriesRouteName, categoriesUrl, currentTag, isTagsEnabled } from '../utils/tags';
 import { draftCount, draftsOn } from '../features/composer/drafts/fofDrafts';
 
@@ -41,9 +42,13 @@ function onIndexWithoutFilter(): boolean {
   return app.current.matches(IndexPage) && app.current.get('routeName') === 'index' && !currentTag();
 }
 
-function homeLink(): Mithril.Children {
+/** O Início e "Todas as Discussões" levam à mesma lista. */
+export function homeIsList(): boolean {
+  return homeTarget() === 'index' && homeRouteName() === 'index';
+}
+
+export function homeLink(): Mithril.Children {
   const target = homeTarget();
-  const sort = app.search.state.params().sort;
 
   if (target === 'url') {
     const href = forumString('canelaSidebarHomeUrl');
@@ -55,8 +60,10 @@ function homeLink(): Mithril.Children {
     );
   }
 
-  const href = target === 'categories' ? categoriesUrl() : app.route('index');
-  const active = target === 'categories' ? app.current.get('routeName') === categoriesRouteName() : onIndexWithoutFilter() && !sort;
+  const href = target === 'categories' ? categoriesUrl() : app.route(homeRouteName());
+  const active = homeIsList()
+    ? onIndexWithoutFilter() && !app.search.state.params().sort
+    : app.current.get('routeName') === (target === 'categories' ? categoriesRouteName() : homeRouteName());
 
   return (
     <LinkButton href={href} icon="fas fa-house" active={active}>
@@ -110,7 +117,7 @@ export default function installSidebarHome(): void {
       items.add('canelaHome', homeLink(), 110);
 
       // Início e "Todas as Discussões" levariam à mesma lista: fica só o Início.
-      if (homeTarget() === 'index' && items.has('topics')) items.remove('topics');
+      if (homeIsList() && items.has('topics')) items.remove('topics');
     }
 
     if (items.has('myMessages')) {

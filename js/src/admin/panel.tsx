@@ -31,6 +31,7 @@ const ORDER: string[] = [
   'sidebar-home',
   'sidebar-tags',
   'sidebar-links',
+  'page-nav',
   // Lista
   'welcome-banner',
   'category-hero',

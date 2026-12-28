@@ -22,6 +22,7 @@ import installLastVisit from './list/lastVisit';
 import installDismiss from './list/dismiss';
 import installSidebarGaps from './sidebar';
 import installSidebarHome from './sidebarHome';
+import installPageNav, { installPageNavHome } from './pageNav';
 import installCategoryNotifications from './integrations/categoryNotifications';
 import installGapNotifications from './backend/notifications';
 import installInvites from './backend/invites';
@@ -35,6 +36,7 @@ export function installGaps(): void {
   installLastVisit();
   installGapNotifications();
   installInvites();
+  installPageNavHome();
 
   // Como o tópico do tema, no beforeMount: os extends registrados por último
   // rodam por último e enxergam o que as outras extensões e áreas puseram.
@@ -46,6 +48,7 @@ export function installGaps(): void {
     installDismiss();
     installSidebarGaps();
     installSidebarHome();
+    installPageNav();
     installCategoryNotifications();
   });
 }

@@ -183,10 +183,13 @@
   // Os controles que o core encaixava na barra de navegação (título e
   // "nova discussão" da página inicial) ficariam por cima do cabeçalho: a
   // lista já tem os dela, e os das outras páginas voltam ao fluxo.
-  .Canela .Page-sidebar:has(.IndexPage-nav),
-  .Canela .IndexPage .Page-sidebar,
-  .Canela .TagsPage .Page-sidebar {
-    display: none;
+  // Sem a barra lateral, essa navegação é a única: vira a fileira (PageNav.less).
+  .Canela:not(.Canela--noSidebar) {
+    .Page-sidebar:has(.IndexPage-nav),
+    .IndexPage .Page-sidebar,
+    .TagsPage .Page-sidebar {
+      display: none;
+    }
   }
 
   .Canela .App-content .App-primaryControl {

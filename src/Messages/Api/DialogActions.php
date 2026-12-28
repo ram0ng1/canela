@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Ramon\Canela\Messages\Api;
 
-use Carbon\Carbon;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Foundation\ValidationException;
@@ -28,6 +27,7 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Ramon\Canela\Messages\DialogEvents;
+use Ramon\Canela\Messages\DialogMembers;
 use Ramon\Canela\Messages\MessagesSchema;
 use Ramon\Canela\Messages\StaffGroups;
 use Ramon\Canela\System\SystemDialogs;
@@ -100,7 +100,9 @@ final class DialogActions
                     $events->record((int) $dialog->id, (int) $actor->id, DialogEvents::INVITED_GROUP, null, $groupId);
                 }
 
-                $members = $db->table(MessagesSchema::STATE_TABLE)->where('dialog_id', $dialog->id)->pluck('user_id')->map(fn ($id) => (int) $id)->all();
+                /** @var DialogMembers $participants */
+                $participants = resolve(DialogMembers::class);
+                $members = $participants->ids($dialog);
                 $candidates = array_values(array_diff($ids, $members));
 
                 // As regras do flarum/messages e do CreateGroupConversation para
@@ -108,7 +110,8 @@ final class DialogActions
                 // convida e conseguiria responder (a não ser que quem convida
                 // possa escrever a quem não tem a permissão).
                 $canMessageAnyone = MessagingPermission::canMessageUsersWithoutPermission($actor);
-                $users = User::whereVisibleTo($actor)->whereIn('id', $candidates)->get()
+                // Os grupos vêm juntos: as permissões os leem para cada pessoa.
+                $users = User::whereVisibleTo($actor)->with('groups')->whereIn('id', $candidates)->get()
                     ->filter(fn (User $user) => $actor->can('message', $user)
                         && ($canMessageAnyone || MessagingPermission::canReply($user)));
 
@@ -127,7 +130,6 @@ final class DialogActions
                 // Quem chega vê a última mensagem como não lida (e é avisado
                 // dela): a leitura começa logo antes dela.
                 $before = (int) DialogMessage::query()->where('dialog_id', $dialog->id)->where('id', '<', (int) $dialog->last_message_id)->max('id');
-                $now = Carbon::now();
                 $added = 0;
 
                 // Um por um e sem erro na repetição: dois convites iguais ao
@@ -135,14 +137,7 @@ final class DialogActions
                 // (dialog_id, user_id) e davam 500. Só quem entrou de fato
                 // ganha o aviso "convidou fulano" na conversa.
                 foreach ($users as $user) {
-                    $inserted = $db->table(MessagesSchema::STATE_TABLE)->insertOrIgnore([
-                        'dialog_id' => $dialog->id,
-                        'user_id' => $user->id,
-                        'joined_at' => $now,
-                        'last_read_message_id' => $before,
-                    ]);
-
-                    if ($inserted > 0) {
+                    if ($participants->add($dialog, (int) $user->id, $before)) {
                         $added++;
                         $events->record((int) $dialog->id, (int) $actor->id, DialogEvents::INVITED_USER, (int) $user->id);
                     }
@@ -157,8 +152,9 @@ final class DialogActions
 
                 // Mais de duas pessoas: o flarum/messages não reaproveita mais
                 // a conversa para "mensagem nova" entre duas delas.
+                // As em grupo do 2.1 já são de várias pessoas e ficam como estão.
                 if ($added > 0) {
-                    $db->table(MessagesSchema::DIALOG_TABLE)->where('id', $dialog->id)->update(['type' => MessagesSchema::GROUP_TYPE]);
+                    $db->table(MessagesSchema::DIALOG_TABLE)->where('id', $dialog->id)->where('type', 'direct')->update(['type' => MessagesSchema::GROUP_TYPE]);
                 }
 
                 $last = $dialog->last_message_id ? DialogMessage::find($dialog->last_message_id) : null;

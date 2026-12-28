@@ -275,6 +275,11 @@ ramon-canela:
       categories_layout_help: Como a página de todas as tags as apresenta.
       categories_layout_boxes: 'Caixas: cartões com a cor, a descrição e as tags filhas'
       categories_layout_list: 'Lista: uma tabela de tags com as discussões mais recentes'
+      home_page_label: 'Página inicial do fórum'
+      home_page_help: 'O que o logo e o endereço do fórum abrem. É a mesma opção "Página inicial" do Básico do Flarum.'
+      home_page_all: 'Lista de discussões'
+      home_page_categories: 'Página de tags'
+      home_page_tags: 'Etiquetas (página do flarum/tags)'
       section_topic_map: Mapa da discussão
       topic_map_label: Mapa da discussão
       topic_map_help: Abaixo da primeira postagem, um resumo com a data de criação, a última resposta, o número de respostas e quem participou.
@@ -794,6 +799,10 @@ ramon-canela:
         sidebar_custom_title_help: "O nome da seção de links (padrão: \"Links\")."
         sidebar_custom_links_label: "Links da seção personalizada"
         sidebar_custom_links_help: "Um link por linha: Rótulo | endereço | ícone (opcional, do Font Awesome). Endereços que começam com / são do próprio fórum. Sem links, a seção não aparece."
+        page_nav_label: 'Navegação sem a barra lateral'
+        page_nav_help: 'Com a barra lateral desligada, os links ficam no alto da página. Escolha quais aparecem, a ordem, os nomes e os ícones, e acrescente os seus. O lápis no fim da navegação, no fórum, abre o mesmo editor.'
+        page_nav_locked: 'Vale com a barra lateral desligada.'
+        page_nav_open: 'Personalizar a navegação'
         inline_title_editor_help: "Quem pode renomear vê um lápis ao lado do título da discussão: o título vira um campo, com o botão de tags e ✓/✕ para salvar ou desistir."
         pwa_label: "App instalável (PWA)"
         pwa_help: 'O fórum pode ser instalado como app no celular e no computador, com o nome, a cor e o ícone da Aparência. Para o navegador oferecer "Instalar", use um favicon PNG de 512 px.'
@@ -807,7 +816,7 @@ ramon-canela:
         local_dates_help: "[date=2026-10-20 time=14:00 timezone=\"America/Sao_Paulo\"] mostra a data e a hora no fuso de quem lê. Vale depois de limpar o cache."
         invites_enabled_help: "Quem tem a permissão \"Convidar\" (Permissões) gera links com validade e número de usos, em Compartilhar e no menu \"Mais\". Quem entra por um link aparece como convidado e quem convidou recebe \"Fulano aceitou seu convite\". Precisa do cadastro aberto."
         not_found_page_help: "\"Não encontramos esta página.\", com \"Voltar para o início\" e a busca, no lugar da página de erro simples. O modelo escolhido abaixo define o desenho e quais discussões aparecem."
-        sidebar_home_link_help: "O primeiro link da barra lateral. Quando ele leva à lista de discussões, \"Todas as Discussões\" passa a abrir a lista de Recentes, para os dois não ficarem marcados juntos."
+        sidebar_home_link_help: 'O primeiro link da barra lateral ou, sem ela, da navegação no alto da página. Se levaria à mesma lista de "Todas as Discussões", só um dos dois aparece.'
         backend_off: "O backend destes recursos (extend/gaps.php) ainda não está carregado no servidor."
         cooked_title: "Conteúdo das postagens"
         tables_notice: "Tabelas em markdown (| a | b |): ligue o PipeTables no FoF Formatting."
@@ -822,7 +831,7 @@ ramon-canela:
         list_title: "Último acesso e Descartar"
         sidebar_home_link_label: "Link \"Início\""
         sidebar_home_label: "Página de destino"
-        sidebar_home_index: "Lista de discussões (página inicial)"
+        sidebar_home_index: 'Página inicial do fórum'
         sidebar_home_categories: "Tags"
         sidebar_home_url_option: "Outro endereço"
         sidebar_title: "Links extras"
@@ -2820,6 +2829,19 @@ ramon-canela:
     header:
       language: 'Idioma: {name}'
       advanced_search: Abrir pesquisa avançada
+    page_nav:
+      customize: 'Personalizar a navegação'
+      customize_help: 'Desmarque o que não deve aparecer e arraste pela alça para mudar a ordem. A escolha vale para todos.'
+      tag_links: 'Atalhos das tags'
+      add_link: 'Adicionar link'
+      new_link: 'Novo link'
+      edit: 'Editar {item}'
+      label: 'Nome'
+      href: 'Endereço'
+      icon: 'Ícone (Font Awesome)'
+      new_tab: 'Abrir em nova aba'
+      remove_link: 'Remover link'
+      invalid_link: 'Dê um nome ao link e um endereço que comece com https:// ou com / (do próprio fórum).'
     sidebar:
       label: Barra lateral
       toggle: Abrir ou fechar a barra lateral
