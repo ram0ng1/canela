@@ -143,7 +143,7 @@ jobs:
           curl -sI http://127.0.0.1:8080/ | head -1
 
       - name: Rodar Lighthouse CI (3 URLs)
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18  # v12
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008  # v13.9.0
         with:
           urls: |
             http://127.0.0.1:8080/
@@ -166,7 +166,7 @@ jobs:
       # O mesmo no celular (o padrão do Lighthouse: tela de celular e rede 4G
       # lenta simulada), que é o que o PageSpeed Insights mostra primeiro.
       - name: Rodar Lighthouse CI no celular (3 URLs)
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18  # v12
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008  # v13.9.0
         with:
           urls: |
             http://127.0.0.1:8080/
