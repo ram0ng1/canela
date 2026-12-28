@@ -25,17 +25,25 @@
 use Flarum\Extend;
 use Ramon\Canela\Auth\ResetPasswordContent;
 
+// Com o Private Forum Facade (sycho/flarum-private-facade) ligado, nada disto
+// entra: ele tem /login e /signup próprios e manda o visitante de qualquer
+// outra rota para o login dele, então as páginas da Canela no mesmo endereço
+// deixavam o visitante numa tela vazia. Sem o atributo `canelaAuthRoutes`, o
+// cabeçalho e os modais seguem o caminho normal (o do facade). O /reset/{token}
+// também fica com a página do core, que o facade já deixa passar.
 return [
-    // O cabeçalho só leva a estas páginas quando este arquivo está carregado
-    // (senão um F5 em /login daria 404): o atributo é a prova disso.
-    (new Extend\Settings())
-        ->default('canela.auth_routes_backend', true)
-        ->serializeToForum('canelaAuthRoutes', 'canela.auth_routes_backend', fn () => true),
+    (new Extend\Conditional())->whenExtensionDisabled('sycho-private-facade', fn () => [
+        // O cabeçalho só leva a estas páginas quando este arquivo está carregado
+        // (senão um F5 em /login daria 404): o atributo é a prova disso.
+        (new Extend\Settings())
+            ->default('canela.auth_routes_backend', true)
+            ->serializeToForum('canelaAuthRoutes', 'canela.auth_routes_backend', fn () => true),
 
-    (new Extend\Frontend('forum'))
-        ->route('/login', 'canela.login')
-        ->route('/signup', 'canela.signup')
-        ->route('/forgot-password', 'canela.forgot')
-        ->removeRoute('resetPassword')
-        ->route('/reset/{token}', 'resetPassword', ResetPasswordContent::class),
+        (new Extend\Frontend('forum'))
+            ->route('/login', 'canela.login')
+            ->route('/signup', 'canela.signup')
+            ->route('/forgot-password', 'canela.forgot')
+            ->removeRoute('resetPassword')
+            ->route('/reset/{token}', 'resetPassword', ResetPasswordContent::class),
+    ]),
 ];
